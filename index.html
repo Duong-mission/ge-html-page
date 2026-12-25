@@ -1,0 +1,2505 @@
+html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ESP IT Vocabulary Arena — 8 Units</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef1f8;
+    --text: #182033;
+    --muted: #5f6c85;
+    --border: #dfe5f2;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-soft: #e0e7ff;
+    --success: #0f9d58;
+    --success-soft: #e3f7ec;
+    --danger: #dc2626;
+    --danger-soft: #fdecec;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --accent: #0ea5e9;
+    --shadow: 0 10px 30px rgba(24, 32, 51, 0.08);
+    --radius: 16px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1524;
+    --surface: #172033;
+    --surface-2: #202b44;
+    --text: #edf1fa;
+    --muted: #98a6c4;
+    --border: #2a3754;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #262e59;
+    --success: #34d399;
+    --success-soft: #103329;
+    --danger: #f87171;
+    --danger-soft: #3a1a21;
+    --warn: #fbbf24;
+    --warn-soft: #362811;
+    --accent: #38bdf8;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background .25s ease, color .25s ease;
+  }
+
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .brand-logo {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+  }
+  .brand h1 {
+    font-size: 1.05rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .brand span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  button, .btn {
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform .12s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  button:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--surface-2);
+    transform: translateY(-1px);
+  }
+  button:active:not(:disabled) { transform: translateY(0); }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+  }
+  .btn-success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+  .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+  .icon-btn { width: 38px; height: 38px; padding: 0; border-radius: 10px; }
+
+  /* Panels */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    margin: 0 0 6px;
+    font-size: 1.12rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-sub {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* Unit chips */
+  .unit-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+    transition: all .15s ease;
+  }
+  .chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+  }
+  .chip small { opacity: 0.8; font-weight: 500; }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  select {
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+
+  /* Game Cards Grid */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .game-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform .18s ease, border-color .18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .game-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+  }
+  .game-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--card-accent, var(--primary));
+  }
+  .game-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .game-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    flex-shrink: 0;
+  }
+  .game-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .game-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .game-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    flex: 1;
+  }
+  .game-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* Views */
+  .hidden { display: none !important; }
+
+  /* Game Stage */
+  .game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    flex: 1;
+    min-width: 180px;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width .3s ease;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .q-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .tag.unit { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+
+  .prompt-box {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.65;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 110px;
+    border-bottom: 3px solid var(--primary);
+    color: var(--primary);
+    padding: 0 8px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .hint-box {
+    background: var(--warn-soft);
+    border: 1px solid rgba(217, 119, 6, 0.25);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .option-btn {
+    justify-content: flex-start;
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    border: 2px solid var(--border);
+    background: var(--surface);
+  }
+  .option-letter {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .option-btn.correct {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: var(--text);
+  }
+  .option-btn.correct .option-letter {
+    background: var(--success);
+    color: #fff;
+  }
+  .option-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--text);
+  }
+  .option-btn.wrong .option-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .type-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .text-input {
+    flex: 1;
+    min-width: 200px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s;
+  }
+  .text-input:focus { border-color: var(--primary); }
+  .text-input.correct { border-color: var(--success); background: var(--success-soft); }
+  .text-input.wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+  /* Scramble tiles */
+  .scramble-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 16px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .letter-tile {
+    min-width: 40px;
+    height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 3px 0 var(--border);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    text-transform: uppercase;
+    user-select: none;
+    cursor: pointer;
+    transition: all .12s ease;
+  }
+  .letter-tile:hover:not(:disabled) {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+  .letter-tile.used {
+    opacity: 0.28;
+    cursor: default;
+    transform: none;
+  }
+  .word-group-hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  /* Process Master */
+  .process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .process-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: all .15s ease;
+  }
+  .process-item.correct { border-color: var(--success); background: var(--success-soft); }
+  .process-item.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .step-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+  }
+  .process-text { flex: 1; font-weight: 600; font-size: 0.96rem; }
+  .process-controls { display: flex; gap: 4px; flex-shrink: 0; }
+
+  /* Taboo words */
+  .taboo-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .taboo-pill {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+  }
+
+  /* Feedback */
+  .feedback {
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-size: 0.94rem;
+    border: 1px solid transparent;
+  }
+  .feedback.ok {
+    background: var(--success-soft);
+    border-color: rgba(15, 157, 88, 0.35);
+  }
+  .feedback.no {
+    background: var(--danger-soft);
+    border-color: rgba(220, 38, 38, 0.35);
+  }
+  .feedback strong.fb-title { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+  .action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .action-left { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Summary */
+  .summary-box {
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .summary-emoji { font-size: 56px; margin-bottom: 8px; }
+  .summary-score {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 6px 0;
+  }
+  .summary-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0 24px;
+  }
+  .summary-stat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 12px;
+    min-width: 110px;
+  }
+  .summary-stat div:first-child { font-size: 1.35rem; font-weight: 800; }
+  .summary-stat div:last-child { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  /* Vocab Browser & Flashcard */
+  .vocab-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .vocab-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    background: var(--surface-2);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    position: sticky;
+    top: 0;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.mastered td.vocab-word { color: var(--success); }
+
+  /* Flashcard */
+  .flashcard-wrap {
+    perspective: 1000px;
+    max-width: 560px;
+    margin: 10px auto 18px;
+  }
+  .flashcard {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    min-height: 220px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, border-color .18s ease;
+    user-select: none;
+  }
+  .flashcard:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .flashcard .fc-front { font-size: 1.7rem; font-weight: 800; color: var(--primary); }
+  .flashcard .fc-back { font-size: 1.35rem; font-weight: 700; color: var(--success); }
+  .flashcard .fc-tip { font-size: 0.8rem; color: var(--muted); margin-top: 12px; }
+
+  @media (max-width: 600px) {
+    header { padding: 10px 12px; position: static; }
+    .q-card { padding: 16px; }
+    .prompt-box { font-size: 1.05rem; padding: 14px; }
+    .letter-tile { min-width: 34px; height: 40px; font-size: 1rem; padding: 0 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand" id="goHome" title="Về trang chủ">
+      <div class="brand-logo">🎯</div>
+      <div>
+        <h1>ESP IT Vocab Arena</h1>
+        <span>8 Units • 319 từ vựng • 5 trò chơi</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="stat-pill" title="Tổng điểm tích lũy">⭐ <span id="totalScore">0</span></span>
+      <span class="stat-pill" title="Chuỗi đúng liên tiếp">🔥 <span id="streakCount">0</span></span>
+      <button class="btn-sm" id="openVocabBtn">📚 Từ vựng</button>
+      <button class="icon-btn" id="soundToggle" title="Bật/tắt âm thanh hiệu ứng">🔊</button>
+      <button class="icon-btn" id="themeToggle" title="Đổi giao diện Sáng / Tối">🌙</button>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="homeView">
+    <section class="panel">
+      <div class="unit-toolbar">
+        <div>
+          <h2 class="section-title">📂 Chọn phạm vi ôn tập</h2>
+          <p class="section-sub" style="margin-bottom:0">Bật/tắt các Unit bạn muốn đưa vào trò chơi (đang chọn <strong id="selectedWordCount">0</strong> từ).</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-sm" id="selectAllUnits">Chọn tất cả</button>
+          <button class="btn-sm" id="clearUnits">Bỏ chọn</button>
+        </div>
+      </div>
+      <div class="chips" id="unitChips"></div>
+
+      <div class="controls-row">
+        <label class="control-group">
+          Số câu/lượt:
+          <select id="roundCount">
+            <option value="5">5 câu</option>
+            <option value="10" selected>10 câu</option>
+            <option value="15">15 câu</option>
+            <option value="20">20 câu</option>
+          </select>
+        </label>
+        <label class="control-group">
+          Chế độ Game 1 &amp; 5:
+          <select id="answerMode">
+            <option value="mcq" selected>Trắc nghiệm (4 đáp án)</option>
+            <option value="type">Tự gõ từ (khó hơn)</option>
+          </select>
+        </label>
+        <button class="btn-primary" id="randomMixBtn" style="margin-left:auto">🎲 Chơi trộn ngẫu nhiên</button>
+      </div>
+    </section>
+
+    <section class="games-grid" id="gamesGrid"></section>
+  </main>
+
+  <!-- GAME VIEW -->
+  <section id="gameView" class="hidden">
+    <div class="game-header">
+      <button class="btn-sm" id="backHomeBtn">← Menu</button>
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span id="gameTitleLabel">Game</span>
+          <span id="progressLabel">Câu 1 / 10</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <span class="stat-pill">Đúng: <span id="roundCorrect">0</span></span>
+    </div>
+
+    <div id="questionArea"></div>
+  </section>
+
+  <!-- VOCABULARY VIEW -->
+  <section id="vocabView" class="hidden">
+    <div class="panel">
+      <div class="game-header" style="margin-bottom:12px;">
+        <button class="btn-sm" id="vocabBackBtn">← Menu</button>
+        <h2 class="section-title" style="margin:0;">📚 Sổ tay 319 từ vựng ESP</h2>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-sm btn-primary" id="toggleFlashcardBtn">🃏 Chế độ Flashcard</button>
+        </div>
+      </div>
+
+      <div id="vocabListMode">
+        <div class="vocab-toolbar">
+          <input type="text" id="vocabSearch" class="text-input" placeholder="Tìm tiếng Anh hoặc nghĩa tiếng Việt..." style="padding:9px 12px;font-size:0.9rem;" />
+          <select id="vocabUnitFilter"></select>
+          <select id="vocabStatusFilter">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="todo">Chưa thuộc</option>
+            <option value="mastered">Đã thuộc</option>
+          </select>
+          <span class="stat-pill" id="vocabCountLabel">0 từ</span>
+        </div>
+        <div class="vocab-table-wrap" style="max-height:60vh;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;">#</th>
+                <th style="width:80px;">Unit</th>
+                <th>Từ vựng (Vocabulary)</th>
+                <th>Nghĩa tiếng Việt</th>
+                <th style="width:120px;text-align:center;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="flashcardMode" class="hidden">
+        <div class="vocab-toolbar" style="justify-content:center;">
+          <select id="fcUnitFilter"></select>
+          <span class="stat-pill" id="fcProgressLabel">1 / 1</span>
+          <button class="btn-sm" id="fcShuffleBtn">🔀 Xáo trộn</button>
+        </div>
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="flashcardBox">
+            <div class="tag unit" id="fcUnitTag" style="margin-bottom:14px;">Unit 1</div>
+            <div id="fcContent" class="fc-front">Word</div>
+            <div class="fc-tip" id="fcTip">Bấm vào thẻ để lật xem nghĩa (Phím Space)</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button id="fcPrevBtn">← Trước</button>
+          <button id="fcSpeakBtn">🔊 Phát âm</button>
+          <button id="fcMasterBtn" class="btn-success">✓ Đã thuộc</button>
+          <button id="fcNextBtn">Tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ======================== DATA: UNITS & FULL VOCABULARY ========================
+const UNITS = [
+  { id: 1, icon: "🔐", name: "Copyright & Ethics", full: "Unit 1: Copyright and Ethics" },
+  { id: 2, icon: "⚙️", name: "Software Development", full: "Unit 2: Software Development Procedure" },
+  { id: 3, icon: "🖥️", name: "Install & Maintenance", full: "Unit 3: Installation and Maintenance" },
+  { id: 4, icon: "⭐", name: "Product Review", full: "Unit 4: Product Review" },
+  { id: 5, icon: "📞", name: "Technical Support", full: "Unit 5: Technical Support" },
+  { id: 6, icon: "💼", name: "Career Options", full: "Unit 6: Career Options" },
+  { id: 7, icon: "📄", name: "Career Portfolio", full: "Unit 7: Career Portfolio" },
+  { id: 8, icon: "🎤", name: "Job Interview", full: "Unit 8: Job Interview" }
+];
+
+const RAW_VOCAB = [
+  // UNIT 1 (30)
+  [1,"Bootleg (adj)","Lậu"],[1,"Cheat (v)","Gian lận"],[1,"Copy-protection technology","Công nghệ chống sao chép"],
+  [1,"Copyright (n)","Bản quyền"],[1,"Creator (n)","Người sáng chế"],[1,"Dishonest behavior","Hành vi không trung thực"],
+  [1,"Duplicate (v)","Sao chép"],[1,"Ethical standard","Tiêu chuẩn đạo đức"],[1,"Integrity (n)","Phẩm chất"],
+  [1,"Intellectual property","Sở hữu trí tuệ"],[1,"Ownership (n)","Quyền sở hữu"],[1,"Plagiarism (n)","Đạo văn"],
+  [1,"Professional management","Quản trị chuyên môn"],[1,"Public interest","Lợi ích cộng đồng"],[1,"Software copyright","Bản quyền phần mềm"],
+  [1,"Violate copyright","Vi phạm bản quyền"],[1,"Welfare (n)","Phúc lợi"],[1,"Apply for a patent","Đăng ký bằng sáng chế"],
+  [1,"Be deceptive","Dối trá / Lừa đảo"],[1,"Be subject to disciplinary action","Bị xử lý kỷ luật"],[1,"Comply with","Tuân theo"],
+  [1,"Defend the principle","Bảo vệ nguyên tắc"],[1,"Obey the law","Tuân theo luật"],[1,"Register a trademark","Đăng ký nhãn hiệu"],
+  [1,"Respect (v)","Tôn trọng"],[1,"Take responsibility for","Chịu trách nhiệm"],[1,"To deal with problems","Đối phó với vấn đề"],
+  [1,"Unethical (adj)","Vô đạo đức"],[1,"Violate the public interest","Vi phạm lợi ích cộng đồng"],[1,"Withhold information","Giữ kín thông tin"],
+
+  // UNIT 2 (41)
+  [2,"Alpha testing","Kiểm thử alpha"],[2,"Aspect-oriented programming","Lập trình hướng khía cạnh"],[2,"Beta testing","Kiểm thử beta"],
+  [2,"Boot-loader","Bộ tải khởi động"],[2,"Cloud computing","Điện toán đám mây"],[2,"Cloud Computing Infrastructure","Cơ sở hạ tầng điện toán đám mây"],
+  [2,"Control structure","Cấu trúc điều khiển"],[2,"Documentation","Tài liệu"],[2,"Flow chart","Biểu đồ tiến trình"],
+  [2,"Free trial","Dùng thử miễn phí"],[2,"Implementation","Triển khai"],[2,"In-app purchase","Tính năng mua trong ứng dụng"],
+  [2,"Instructions","Câu lệnh"],[2,"Language translator","Trình biên dịch"],[2,"Layout","Giao diện, bố cục"],
+  [2,"Maintenance","Bảo trì, bảo dưỡng"],[2,"Object-oriented programming","Lập trình hướng đối tượng"],[2,"Premium version","Phiên bản cao cấp"],
+  [2,"Primitive data","Dữ liệu nguyên thủy"],[2,"Pseudo code","Mã giả"],[2,"Requirement Analysis","Phân tích nhu cầu"],
+  [2,"Sketch","Bản phác thảo"],[2,"Software development kit","Bộ công cụ phát triển phần mềm"],[2,"Template","Mẫu"],
+  [2,"Virtual machine application","Ứng dụng máy ảo"],[2,"Visual diagram","Biểu đồ hình ảnh"],[2,"Analyze","Phân tích"],
+  [2,"Code","Mã hóa"],[2,"Define","Xác định"],[2,"Deploy","Triển khai, áp dụng"],
+  [2,"Formalize","Chính thức hóa"],[2,"Format","Định dạng"],[2,"Implement","Triển khai"],
+  [2,"Maintain","Bảo trì, bảo dưỡng"],[2,"Plan","Lập kế hoạch"],[2,"Prepare","Chuẩn bị"],
+  [2,"Proofread","Đọc và sửa bản thử"],[2,"Release","Phát hành"],[2,"Resize","Điều chỉnh lại kích cỡ"],
+  [2,"Test","Kiểm thử"],[2,"Tweak","Điều chỉnh"],
+
+  // UNIT 3 (29)
+  [3,"BIOS (Basic Input/Output System)","Hệ thống nhập xuất cơ bản"],[3,"Boot drive","Ổ đĩa khởi động"],
+  [3,"CMOS (Complementary Metal-Oxide-Semiconductor)","Tập lệnh CMOS"],[3,"Configuration","Cấu hình"],[3,"Default","Mặc định"],
+  [3,"Device driver","Phần mềm điều khiển thiết bị"],[3,"Disk cleanup","Dọn dẹp ổ đĩa"],[3,"Expansion card","Card mở rộng"],
+  [3,"Installation","Cài đặt"],[3,"Maintenance","Bảo trì"],[3,"Microsoft Drive Optimizer","Chương trình tối ưu hóa ổ đĩa"],
+  [3,"Modem card","Thẻ modem"],[3,"Partition","Vùng, phân vùng"],[3,"Rescue disk","Disk cứu hộ"],[3,"Video card","Card video"],
+  [3,"Align","Sắp xếp, chỉnh thẳng hàng"],[3,"Attach","Gắn, dán"],[3,"Back up","Sao lưu"],[3,"Boot","Khởi động"],
+  [3,"Configure","Cấu hình"],[3,"Defragment","Chống phân mảnh"],[3,"Insert","Chèn"],[3,"Maintain","Bảo dưỡng, bảo trì"],
+  [3,"Optimize","Tối ưu hóa"],[3,"Plug","Cắm"],[3,"Process","Xử lý"],[3,"Reboot","Khởi động lại"],[3,"Secure","Cố định, giữ chặt"],[3,"Transfer","Truyền"],
+
+  // UNIT 4 (34)
+  [4,"Awkward","Bất tiện"],[4,"Constructive","Mang tính xây dựng"],[4,"Decent","Khá, chấp nhận được"],[4,"Fragile","Dễ vỡ, dễ hỏng"],
+  [4,"Gorgeous","Rực rỡ, lộng lẫy"],[4,"Great","Tuyệt vời"],[4,"Impressive","Gây ấn tượng sâu sắc"],[4,"Outstanding","Nổi bật, đáng chú ý"],
+  [4,"Powerful","Có sức mạnh lớn"],[4,"Precise","Chính xác"],[4,"Premium","Chất lượng cao, cao cấp"],[4,"Responsive","Nhạy, dễ phản ứng lại"],
+  [4,"Satisfied","Hài lòng, thỏa mãn"],[4,"Sharp","Sắc nét"],[4,"Sleek","Đẹp (kiểu dáng)"],[4,"Smooth","Mượt mà, trôi chảy"],
+  [4,"Snappy","Nhanh, mạnh mẽ"],[4,"Spacious","Rộng rãi"],[4,"Speedy","Nhanh chóng"],[4,"Unique","Độc nhất, độc đáo"],
+  [4,"Vibrant","Rực rỡ (màu sắc)"],[4,"Bad point","Điểm xấu"],[4,"Brightness","Độ sáng"],[4,"Pro(s) - con(s)","Ưu điểm - nhược điểm"],
+  [4,"Durability","Độ bền"],[4,"Feature","Đặc điểm"],[4,"Feedback","Phản hồi"],[4,"Good point","Điểm tốt"],
+  [4,"Performance","Hiệu suất làm việc"],[4,"Preview","Xem trước"],[4,"Research","Nghiên cứu"],[4,"Submit","Trình, đưa ra để xem xét"],
+  [4,"Value","Giá trị"],[4,"Rate","Đánh giá"],
+
+  // UNIT 5 (40)
+  [5,"Acknowledgment letter","Thư ghi nhận"],[5,"Active listening","Nghe chủ động"],[5,"Authentic","Chân thành"],[5,"Block hours","Đặt giờ hỗ trợ"],
+  [5,"Break and fix support","Hỗ trợ sửa chữa"],[5,"Complex","Phức tạp"],[5,"Complexity","Tính phức tạp"],[5,"Comprehensive","Toàn diện"],
+  [5,"Dedicated","Dành riêng"],[5,"Diagnostic software","Phần mềm chẩn đoán"],[5,"Empathize","Cảm thông"],[5,"Empathy","Sự cảm thông"],
+  [5,"Expertise","Kiến thức"],[5,"Follow-up call","Cuộc gọi kiểm tra"],[5,"Guarantee","Đảm bảo"],[5,"Helpdesk technician","Nhân viên trực điện thoại hỗ trợ"],
+  [5,"In-house","Nội bộ"],[5,"Infrastructure","Hạ tầng"],[5,"Letter of resolution","Thư xác nhận giải quyết vấn đề"],[5,"Live chat","Tin nhắn hỗ trợ trực tuyến"],
+  [5,"Managed service","Nhà cung cấp dịch vụ hỗ trợ"],[5,"Monitor","Theo dõi"],[5,"Multi-level support","Hỗ trợ đa cấp bậc"],[5,"Operational","Hoạt động"],
+  [5,"On-site support","Hỗ trợ tận nơi"],[5,"On-site technician","Nhân viên kỹ thuật trực tiếp"],[5,"Outsource","Thuê ngoài"],[5,"Policy","Chính sách"],
+  [5,"Procedure","Quy trình"],[5,"Professional","Chuyên nghiệp"],[5,"Reassure","Đảm bảo"],[5,"Resolution","Sự giải quyết"],
+  [5,"Resolution time","Thời gian giải quyết"],[5,"Safeguard","Bảo vệ"],[5,"Satisfaction","Sự hài lòng của khách hàng"],[5,"Service agent","Nhân viên dịch vụ khách hàng"],
+  [5,"Technical support","Hỗ trợ kỹ thuật"],[5,"Utilize","Ứng dụng"],[5,"Vulnerable","Dễ tổn thương"],[5,"Vulnerability","Lỗ hổng (bảo mật)"],
+
+  // UNIT 6 (58)
+  [6,"Blog administrator","Quản trị blog"],[6,"Computer security specialist","Chuyên viên bảo mật máy tính"],[6,"Contractor","Nhà thầu"],
+  [6,"Contributor","Người đóng góp"],[6,"Database administrator (DBA)","Quản trị cơ sở dữ liệu"],[6,"DTP operator","Người điều hành chế bản văn phòng"],
+  [6,"Educator","Nhà giáo dục"],[6,"Freelancer","Chuyên viên hành nghề tự do"],[6,"Game developer","Nhà phát triển trò chơi"],
+  [6,"Helpdesk supervisor","Người giám sát bộ phận trợ giúp"],[6,"Network administrator","Quản trị mạng"],[6,"Project manager","Quản lý dự án"],
+  [6,"Researcher","Nhà nghiên cứu"],[6,"System administrator","Quản trị hệ thống"],[6,"System analyst","Nhà phân tích hệ thống"],
+  [6,"Tester","Người kiểm thử"],[6,"Webmaster","Quản trị trang mạng"],[6,"Advancement","Thăng tiến"],
+  [6,"Best interest","Quan tâm tốt nhất"],[6,"Ethics","Đạo đức"],[6,"Enthusiasm","Nhiệt tình"],[6,"Integrity","Chính trực"],
+  [6,"Interpersonal skills","Kỹ năng liên nhân"],[6,"Membership","Thành viên"],[6,"Patience","Kiên nhẫn"],
+  [6,"Professional development","Phát triển chuyên môn"],[6,"Public interest","Lợi ích công cộng"],[6,"Qualification","Phẩm chất, năng lực"],
+  [6,"Self-discipline","Tính kỷ luật tự giác"],[6,"Tenacity","Bền bỉ, dẻo dai"],[6,"Value","Giá trị"],[6,"Welfare","Phúc lợi"],
+  [6,"Adequate","Đầy đủ, thích hợp"],[6,"Bright","Nhanh nhẹn, hoạt bát"],[6,"Competent","Có trình độ, khả năng"],
+  [6,"Contrary","Trái, ngược"],[6,"Deceptive","Lừa đảo"],[6,"Disciplinary","Kỷ luật"],[6,"Enthusiastic","Nhiệt tâm, nhiệt tình"],
+  [6,"Essential","Thiết yếu, cần thiết"],[6,"Full-time","Toàn bộ thời gian"],[6,"Long-term","Lâu dài"],[6,"Patient","Kiên nhẫn"],
+  [6,"Quickening","Nhanh chóng"],[6,"Short-term","Ngắn hạn"],[6,"Talented","Có tài"],[6,"Unethical","Phi đạo lý"],
+  [6,"Unreasonable","Không hợp lý"],[6,"Vital","Quan trọng"],[6,"Well-trained","Được đào tạo bài bản"],
+  [6,"Abide","Tuân thủ"],[6,"Approve","Phê duyệt"],[6,"Ensure","Đảm bảo"],[6,"Get promotion","Thăng tiến"],
+  [6,"Hire","Thuê, tuyển dụng"],[6,"Promote","Thăng chức"],[6,"Strive","Phấn đấu"],[6,"Violate","Vi phạm"],
+
+  // UNIT 7 (41)
+  [7,"Applicant","Ứng viên xin việc"],[7,"Application","Đơn xin việc"],[7,"Candidate","Ứng viên"],[7,"Certificate","Chứng chỉ"],
+  [7,"Consideration","Sự xem xét, cân nhắc"],[7,"Communication skills","Kỹ năng giao tiếp"],[7,"Cover letter","Thư xin việc"],
+  [7,"Experience","Kinh nghiệm"],[7,"Fit","Sự phù hợp"],[7,"Format","Định dạng"],[7,"Knowledge","Kiến thức"],
+  [7,"Leadership skills","Kỹ năng lãnh đạo"],[7,"In response to","Đáp lại, trả lời"],[7,"Internship","Thực tập"],
+  [7,"Organizational skills","Kỹ năng tổ chức"],[7,"Position = post","Vị trí"],[7,"Pressure","Sức ép, áp lực"],
+  [7,"Professional portfolio","Hồ sơ chuyên nghiệp"],[7,"Recruiter","Nhà tuyển dụng"],[7,"Review","Sự xem xét, đánh giá"],
+  [7,"Teamwork","Làm việc theo nhóm"],[7,"Technical skills","Kỹ năng kỹ thuật"],[7,"Teamwork skills","Kỹ năng làm việc nhóm"],
+  [7,"Address","Gửi, đề cập đến"],[7,"Apply for a job","Ứng tuyển"],[7,"Appreciate","Trân trọng, ghi nhận"],
+  [7,"Contact","Liên lạc"],[7,"Major (in something)","Chuyên về cái gì"],[7,"Recruit","Tuyển dụng"],
+  [7,"Analytical","Có đầu óc phân tích"],[7,"Amicable","Thân thiện"],[7,"Diligent","Chăm chỉ"],
+  [7,"Detail-oriented","Có sự chú trọng vào chi tiết"],[7,"Dynamic","Năng động"],[7,"Energetic","Tràn đầy năng lượng"],
+  [7,"Creative","Sáng tạo"],[7,"Motivated","Có động lực"],[7,"Patient","Kiên nhẫn"],[7,"Proactive","Chủ động"],
+  [7,"Reliable","Đáng tin cậy"],[7,"Willing (to)","Sẵn sàng"],
+
+  // UNIT 8 (46)
+  [8,"Applicant","Ứng viên"],[8,"Bachelor degree","Bằng cử nhân"],[8,"Career direction","Định hướng nghề nghiệp"],
+  [8,"Commitment","Cam kết"],[8,"Company owner","Chủ sở hữu công ty"],[8,"Educational background","Trình độ học vấn"],
+  [8,"Employee","Nhân viên"],[8,"Employer/recruiter","Nhà tuyển dụng"],[8,"Hands-on experience","Kinh nghiệm làm việc thực tế"],
+  [8,"Intern","Thực tập sinh"],[8,"Interviewer","Người phỏng vấn"],[8,"Interviewee","Người được phỏng vấn"],
+  [8,"Job application","Đơn xin việc"],[8,"Job description","Mô tả công việc"],[8,"Job requirements","Yêu cầu công việc"],
+  [8,"Long-term goals","Mục tiêu dài hạn"],[8,"Match","Sự phù hợp"],[8,"On-site and off-site working tasks","Làm việc trực tiếp / không trực tiếp"],
+  [8,"Organizational skills","Kỹ năng tổ chức"],[8,"Overseas training opportunities","Cơ hội đào tạo nước ngoài"],
+  [8,"Overtime compensation policy","Chính sách lương làm thêm giờ"],[8,"Personal information","Thông tin cá nhân"],
+  [8,"Professional working environment","Môi trường làm việc chuyên nghiệp"],[8,"Qualification","Trình độ chuyên môn"],
+  [8,"Problem-solving skills","Kỹ năng giải quyết vấn đề"],[8,"Remuneration Package","Gói lương và phúc lợi"],
+  [8,"Salary review and adjustment","Xét và điều chỉnh lương"],[8,"Social and health insurance","Bảo hiểm xã hội và y tế"],
+  [8,"Short-term goals","Mục tiêu ngắn hạn"],[8,"Technical expertise","Chuyên môn kỹ thuật"],
+  [8,"Time management skills","Kỹ năng quản lý thời gian"],[8,"Working experience","Kinh nghiệm làm việc"],
+  [8,"Be adaptable to","Có khả năng thích nghi"],[8,"Be dedicated to","Tận tụy, tận tâm"],[8,"Be proactive in","Chủ động"],
+  [8,"Be responsible for","Có tinh thần trách nhiệm"],[8,"Communicative","Cởi mở"],[8,"Decisive","Quyết đoán"],
+  [8,"Diligent","Siêng năng"],[8,"Enthusiastic","Nhiệt huyết"],[8,"Innovative","Sáng tạo"],[8,"Organized","Có tổ chức"],
+  [8,"Passionate","Say mê, đam mê"],[8,"Persistent","Kiên trì"],[8,"Punctual","Đúng giờ"],[8,"Thorough","Cẩn thận, chu đáo"]
+];
+
+const VOCAB = RAW_VOCAB.map(([unit, term, meaning], idx) => {
+  const clean = term
+    .replace(/\s*\((adj|v|n|in something|Basic Input\/Output System|Complementary Metal-Oxide-Semiconductor|DBA)\)/gi, "")
+    .replace(/\s*=\s*post/i, "")
+    .split("/")[0]
+    .trim();
+  return { id: idx + 1, unit, term, clean, meaning };
+});
+
+// ======================== GAME 1: CONTEXT DETECTIVE BANK ========================
+const CONTEXT_BANK = [
+  // Unit 1
+  { u: 1, s: "Downloading and selling _____ software is illegal and violates copyright laws.", a: "bootleg", m: "Lậu" },
+  { u: 1, s: "Modern game studios use _____ to prevent unauthorized copying of their products.", a: "copy-protection technology", m: "Công nghệ chống sao chép" },
+  { u: 1, s: "Copying someone else's code and claiming it as your own is called _____.", a: "plagiarism", m: "Đạo văn" },
+  { u: 1, s: "An engineer who invents a new algorithm should _____ to protect the invention.", a: "apply for a patent", m: "Đăng ký bằng sáng chế" },
+  { u: 1, s: "All employees must _____ the company's security rules and licensing agreements.", a: "comply with", m: "Tuân theo" },
+  { u: 1, s: "Any developer who leaks client data will _____ immediately.", a: "be subject to disciplinary action", m: "Bị xử lý kỷ luật" },
+  { u: 1, s: "Patents, copyrights, and trademarks are all forms of _____.", a: "intellectual property", m: "Sở hữu trí tuệ" },
+  { u: 1, s: "Before launching the app brand, the startup decided to _____ for its logo.", a: "register a trademark", m: "Đăng ký nhãn hiệu" },
+  { u: 1, s: "It is completely _____ to deliberately hide critical bugs from a paying customer.", a: "unethical", m: "Vô đạo đức" },
+  { u: 1, s: "Good leaders never try to blame juniors; they _____ their team's decisions.", a: "take responsibility for", m: "Chịu trách nhiệm" },
+  { u: 1, s: "A software engineer with strong _____ tells the truth even under deadline pressure.", a: "integrity", m: "Phẩm chất, chính trực" },
+
+  // Unit 2
+  { u: 2, s: "Before writing a single line of code, analysts conduct _____ to gather user needs.", a: "requirement analysis", m: "Phân tích nhu cầu" },
+  { u: 2, s: "Internal QA engineers perform _____ before inviting outside users to test the app.", a: "alpha testing", m: "Kiểm thử alpha" },
+  { u: 2, s: "Thousands of volunteers joined the _____ to report real-world bugs before launch.", a: "beta testing", m: "Kiểm thử beta" },
+  { u: 2, s: "Java and C# are widely used languages for _____.", a: "object-oriented programming", m: "Lập trình hướng đối tượng" },
+  { u: 2, s: "Programmers often sketch algorithms in _____ before translating them into Python.", a: "pseudo code", m: "Mã giả" },
+  { u: 2, s: "Clear _____ helps new developers understand how the API works.", a: "documentation", m: "Tài liệu" },
+  { u: 2, s: "After all tests pass, the DevOps team will _____ the web app to the cloud server.", a: "deploy", m: "Triển khai, áp dụng" },
+  { u: 2, s: "Developers use a _____ such as Android Studio's SDK to build mobile apps faster.", a: "software development kit", m: "Bộ công cụ phát triển phần mềm" },
+  { u: 2, s: "You can try all features during a 14-day _____ before subscribing.", a: "free trial", m: "Dùng thử miễn phí" },
+  { u: 2, s: "The app is free to download, but extra themes require an _____.", a: "in-app purchase", m: "Tính năng mua trong ứng dụng" },
+  { u: 2, s: "Ongoing _____ ensures the software stays secure and compatible with OS updates.", a: "maintenance", m: "Bảo trì, bảo dưỡng" },
+
+  // Unit 3
+  { u: 3, s: "Before installing the new OS, you should _____ your important files to an external drive.", a: "back up", m: "Sao lưu" },
+  { u: 3, s: "After upgrading your graphics card, remember to install the latest _____.", a: "device driver", m: "Phần mềm điều khiển thiết bị" },
+  { u: 3, s: "When the PC freezes completely, you may need to _____ it safely.", a: "reboot", m: "Khởi động lại" },
+  { u: 3, s: "You can enter the _____ by pressing F2 or Delete right after turning on the PC.", a: "BIOS", m: "Hệ thống nhập xuất cơ bản" },
+  { u: 3, s: "Before installing Linux alongside Windows, create a separate disk _____.", a: "partition", m: "Vùng, phân vùng" },
+  { u: 3, s: "Running _____ once a month removes temporary files and frees up storage.", a: "disk cleanup", m: "Dọn dẹp ổ đĩa" },
+  { u: 3, s: "On older hard disk drives (HDD), you should _____ the drive to speed up file access.", a: "defragment", m: "Chống phân mảnh" },
+  { u: 3, s: "Always _____ the RAM stick firmly into the motherboard slot until it clicks.", a: "insert", m: "Chèn" },
+  { u: 3, s: "If the operating system fails to start, boot from a USB _____ to repair it.", a: "rescue disk", m: "Disk cứu hộ" },
+  { u: 3, s: "Set your SSD as the primary _____ so Windows starts in under 10 seconds.", a: "boot drive", m: "Ổ đĩa khởi động" },
+
+  // Unit 4
+  { u: 4, s: "The ultrabook has a _____ aluminum body that looks stylish and modern.", a: "sleek", m: "Đẹp (kiểu dáng)" },
+  { u: 4, s: "Thanks to the 120Hz OLED screen, scrolling feels buttery _____ and vibrant.", a: "smooth", m: "Mượt mà, trôi chảy" },
+  { u: 4, s: "Reviewers praised the tablet's _____ display with accurate colors.", a: "sharp", m: "Sắc nét" },
+  { u: 4, s: "The plastic hinge feels too _____ and might snap if you drop the laptop.", a: "fragile", m: "Dễ vỡ, dễ hỏng" },
+  { u: 4, s: "Even though the keyboard layout feels a bit _____ at first, you get used to it.", a: "awkward", m: "Bất tiện" },
+  { u: 4, s: "Good product reviews list both the _____ and the drawbacks clearly.", a: "pro(s) - con(s)", m: "Ưu điểm - nhược điểm" },
+  { u: 4, s: "Battery life and overall _____ determine whether a laptop is worth its price.", a: "performance", m: "Hiệu suất làm việc" },
+  { u: 4, s: "The touchscreen is super _____, registering every tap without any lag.", a: "responsive", m: "Nhạy, dễ phản ứng lại" },
+  { u: 4, s: "Instead of complaining angrily, try to write _____ feedback for the developers.", a: "constructive", m: "Mang tính xây dựng" },
+  { u: 4, s: "Overall, customers are very _____ with the speed and build quality.", a: "satisfied", m: "Hài lòng, thỏa mãn" },
+
+  // Unit 5
+  { u: 5, s: "When a customer panics about lost data, show genuine _____ first.", a: "empathy", m: "Sự cảm thông" },
+  { u: 5, s: "The _____ answered the phone and guided the user through resetting the router.", a: "helpdesk technician", m: "Nhân viên trực điện thoại hỗ trợ" },
+  { u: 5, s: "Our IT team ran _____ to detect whether the hard drive was failing.", a: "diagnostic software", m: "Phần mềm chẩn đoán" },
+  { u: 5, s: "Because the server issue could not be fixed remotely, we sent an _____.", a: "on-site technician", m: "Nhân viên kỹ thuật trực tiếp" },
+  { u: 5, s: "Small startups often _____ their 24/7 customer support to save costs.", a: "outsource", m: "Thuê ngoài" },
+  { u: 5, s: "Please update the firmware immediately to patch the critical security _____.", a: "vulnerability", m: "Lỗ hổng (bảo mật)" },
+  { u: 5, s: "After closing a ticket, agents make a _____ to verify the issue is fully solved.", a: "follow-up call", m: "Cuộc gọi kiểm tra" },
+  { u: 5, s: "According to our SLA, the maximum _____ for critical outages is two hours.", a: "resolution time", m: "Thời gian giải quyết" },
+  { u: 5, s: "Using _____ means paying close attention and repeating the user's issue to confirm.", a: "active listening", m: "Nghe chủ động" },
+  { u: 5, s: "Our support team sent an _____ confirming we received the client's ticket.", a: "acknowledgment letter", m: "Thư ghi nhận" },
+
+  // Unit 6
+  { u: 6, s: "A _____ protects corporate servers and networks from cyberattacks.", a: "computer security specialist", m: "Chuyên viên bảo mật máy tính" },
+  { u: 6, s: "The _____ tunes SQL queries, manages backups, and maintains database security.", a: "database administrator", m: "Quản trị cơ sở dữ liệu" },
+  { u: 6, s: "She works as a _____ so she can choose her own clients and schedule.", a: "freelancer", m: "Chuyên viên hành nghề tự do" },
+  { u: 6, s: "The _____ keeps switches, routers, firewalls, and LAN connections running smoothly.", a: "network administrator", m: "Quản trị mạng" },
+  { u: 6, s: "Before coding starts, the _____ studies business workflows and designs the system.", a: "system analyst", m: "Nhà phân tích hệ thống" },
+  { u: 6, s: "The _____ coordinates budgets, timelines, and sprints across the engineering team.", a: "project manager", m: "Quản lý dự án" },
+  { u: 6, s: "Continuous learning is key to your _____ in the fast-changing tech industry.", a: "professional development", m: "Phát triển chuyên môn" },
+  { u: 6, s: "After three years of outstanding performance, he finally managed to _____ to senior dev.", a: "get promotion", m: "Thăng tiến" },
+  { u: 6, s: "We only _____ engineers who have strong coding skills and a team-first mindset.", a: "hire", m: "Thuê, tuyển dụng" },
+  { u: 6, s: "Strong _____ helps you collaborate smoothly with designers, QA, and stakeholders.", a: "interpersonal skills", m: "Kỹ năng liên nhân" },
+
+  // Unit 7
+  { u: 7, s: "Attach your CV and a tailored _____ explaining why you fit the role.", a: "cover letter", m: "Thư xin việc" },
+  { u: 7, s: "During her final year, she completed a six-month _____ at a software company.", a: "internship", m: "Thực tập" },
+  { u: 7, s: "Showcasing live GitHub projects in your _____ impresses hiring managers.", a: "professional portfolio", m: "Hồ sơ chuyên nghiệp" },
+  { u: 7, s: "A _____ developer spots tiny UI spacing issues and edge-case bugs early.", a: "detail-oriented", m: "Chú trọng chi tiết" },
+  { u: 7, s: "Rather than waiting for tasks, a _____ intern asks how they can help.", a: "proactive", m: "Chủ động" },
+  { u: 7, s: "She is extremely _____ — when she promises a delivery date, it is always done.", a: "reliable", m: "Đáng tin cậy" },
+  { u: 7, s: "I am writing _____ your advertisement for a junior QA engineer.", a: "in response to", m: "Đáp lại, trả lời" },
+  { u: 7, s: "The _____ shortlisted five candidates for the final technical round.", a: "recruiter", m: "Nhà tuyển dụng" },
+  { u: 7, s: "A _____ engineer stays calm and delivers quality code under tight deadlines.", a: "diligent", m: "Chăm chỉ" },
+  { u: 7, s: "Strong _____ abilities help you break complex debugging puzzles into logical steps.", a: "analytical", m: "Có đầu óc phân tích" },
+
+  // Unit 8
+  { u: 8, s: "The offer includes a competitive _____ with annual bonuses and stock options.", a: "remuneration package", m: "Gói lương và phúc lợi" },
+  { u: 8, s: "Employers love candidates who have _____ building real web applications.", a: "hands-on experience", m: "Kinh nghiệm làm việc thực tế" },
+  { u: 8, s: "Read the _____ carefully to verify you meet all required tech skills.", a: "job description", m: "Mô tả công việc" },
+  { u: 8, s: "In Vietnam, full-time contracts typically include mandatory _____.", a: "social and health insurance", m: "Bảo hiểm xã hội và y tế" },
+  { u: 8, s: "When the _____ asks about your weaknesses, answer honestly and show improvement.", a: "interviewer", m: "Người phỏng vấn" },
+  { u: 8, s: "Becoming a tech lead in five years is one of my _____.", a: "long-term goals", m: "Mục tiêu dài hạn" },
+  { u: 8, s: "Always arrive early to show the recruiter that you are _____ and professional.", a: "punctual", m: "Đúng giờ" },
+  { u: 8, s: "Agile teams change priorities fast, so you must _____ new tools and workflows.", a: "be adaptable to", m: "Có khả năng thích nghi" },
+  { u: 8, s: "Companies hold an annual _____ to reward top performers with a raise.", a: "salary review and adjustment", m: "Xét và điều chỉnh lương" },
+  { u: 8, s: "Please ask HR about the _____ if weekend deployments are required.", a: "overtime compensation policy", m: "Chính sách lương làm thêm giờ" }
+];
+
+// ======================== GAME 3: IT SCENARIO QUIZ ========================
+const SCENARIO_BANK = [
+  { u: 1, q: "Your colleague says: 'Let's just install this cracked Photoshop copy on all office laptops to save money.' What is the most professional response?",
+    opts: [
+      "Good idea, nobody will notice.",
+      "No, using bootleg software violates copyright and puts the company at legal risk.",
+      "Install it only on intern computers.",
+      "Hide the installer on a USB drive."
+    ], ans: 1, exp: "Từ khóa: <b>bootleg</b> (lậu) & <b>violate copyright</b> (vi phạm bản quyền). Cài phần mềm crack trong công ty là hành vi <b>unethical</b> và có thể bị <b>disciplinary action</b>." },
+
+  { u: 1, q: "A developer notices they accidentally copied a GPL-licensed snippet directly into a commercial product without attribution. What should they do?",
+    opts: [
+      "Withhold information so the manager won't get mad.",
+      "Take responsibility for it, inform the lead, and replace or properly license the code.",
+      "Rename the variables to hide plagiarism.",
+      "Blame the previous team member."
+    ], ans: 1, exp: "Từ khóa: <b>take responsibility for</b> (chịu trách nhiệm), <b>integrity</b> (chính trực) & tránh <b>withhold information</b> (giữ kín thông tin)." },
+
+  { u: 1, q: "Your team just invented a completely new data compression algorithm. How should the company protect it legally?",
+    opts: [
+      "Post the secret formula on social media.",
+      "Apply for a patent to protect the intellectual property.",
+      "Ignore ownership and share it anonymously.",
+      "Wait until competitors copy it first."
+    ], ans: 1, exp: "Từ khóa: <b>apply for a patent</b> (đăng ký bằng sáng chế) để bảo vệ <b>intellectual property</b> (sở hữu trí tuệ)." },
+
+  { u: 2, q: "The PM asks: 'We haven't confirmed what features the client actually needs, should we start coding today?' What is the best reply?",
+    opts: [
+      "Yes, coding first saves time.",
+      "Let's complete requirement analysis and draw a flow chart before implementation.",
+      "Skip straight to beta testing.",
+      "Release a premium version immediately."
+    ], ans: 1, exp: "Quy trình chuẩn: <b>Requirement Analysis</b> (phân tích nhu cầu) → <b>Flow chart / Sketch</b> → <b>Implementation</b> (triển khai)." },
+
+  { u: 2, q: "Your app just passed internal QA checks (alpha testing), and you want real users to try it before the official launch. What stage comes next?",
+    opts: [
+      "Beta testing with selected external users.",
+      "Requirement analysis again from zero.",
+      "Delete all documentation.",
+      "Disable all error tracking."
+    ], ans: 0, exp: "Sau <b>alpha testing</b> (kiểm thử nội bộ) sẽ là <b>beta testing</b> (kiểm thử với người dùng bên ngoài) trước khi <b>release</b> (phát hành)." },
+
+  { u: 2, q: "A client loves your app's free trial and asks how they can unlock advanced cloud export features inside the app. You explain:",
+    opts: [
+      "We offer a seamless in-app purchase to upgrade to the premium version.",
+      "You must reinstall the boot-loader manually.",
+      "Please print out the pseudo code.",
+      "We don't allow any upgrades."
+    ], ans: 0, exp: "Từ khóa: <b>free trial</b> (dùng thử miễn phí), <b>in-app purchase</b> (mua trong ứng dụng) & <b>premium version</b> (phiên bản cao cấp)." },
+
+  { u: 3, q: "A coworker wants to format their laptop and install Windows 11 right now. What should you remind them to do FIRST?",
+    opts: [
+      "Unplug the monitor.",
+      "Back up all important files to an external drive or the cloud.",
+      "Remove the video card.",
+      "Change the BIOS password randomly."
+    ], ans: 1, exp: "Bước vàng trước khi cài lại hệ điều hành là <b>back up</b> (sao lưu) dữ liệu quan trọng." },
+
+  { u: 3, q: "After installing a brand-new OS, the screen resolution is stuck at 800x600 and Wi-Fi doesn't work. What is the most likely fix?",
+    opts: [
+      "Run Disk Cleanup five times.",
+      "Install the correct device drivers for the video card and network adapter.",
+      "Defragment the keyboard.",
+      "Throw away the boot drive."
+    ], ans: 1, exp: "Từ khóa: <b>device driver</b> (phần mềm điều khiển thiết bị) & <b>video card</b> (card đồ họa)." },
+
+  { u: 3, q: "An employee complains that their PC keeps trying to boot from an old backup drive instead of their new SSD. Where do you fix this?",
+    opts: [
+      "Microsoft Word settings.",
+      "Enter the BIOS and set the SSD as the primary boot drive.",
+      "Buy a new mouse.",
+      "Run a free trial antivirus."
+    ], ans: 1, exp: "Từ khóa: <b>BIOS</b> (hệ thống nhập xuất cơ bản) & <b>boot drive</b> (ổ đĩa khởi động)." },
+
+  { u: 4, q: "Your manager asks for constructive feedback on a prototype laptop. Which comment is the MOST constructive?",
+    opts: [
+      "This thing is total garbage.",
+      "The screen is vibrant and sharp, though the keyboard layout feels a bit awkward.",
+      "It's okay I guess.",
+      "I didn't turn it on."
+    ], ans: 1, exp: "Phản hồi <b>constructive</b> (mang tính xây dựng) cần nêu rõ cả <b>good point</b> (vibrant, sharp) lẫn <b>bad point</b> (awkward layout)." },
+
+  { u: 4, q: "A buyer asks why a phone costs more than budget models. You highlight its aluminum body and scratch-resistant glass. Which features are you praising?",
+    opts: [
+      "Its fragility and slow speed.",
+      "Its sleek design, premium build, and durability.",
+      "Its awkward menus.",
+      "Its bad points."
+    ], ans: 1, exp: "Từ khóa: <b>sleek</b> (kiểu dáng đẹp), <b>premium</b> (cao cấp) & <b>durability</b> (độ bền)." },
+
+  { u: 4, q: "Users describe an app as 'snappy and responsive' in store reviews. What does that mean?",
+    opts: [
+      "It crashes frequently and freezes.",
+      "It reacts quickly and runs smoothly when tapped.",
+      "It breaks easily when dropped.",
+      "It lacks brightness."
+    ], ans: 1, exp: "<b>Snappy</b> (nhanh, mạnh mẽ) và <b>responsive</b> (nhạy) là hai tính từ khen hiệu năng rất hay dùng trong Unit 4." },
+
+  { u: 5, q: "An angry customer shouts: 'My computer crashed and I lost my presentation!' What is the BEST first response?",
+    opts: [
+      "Please calm down, it's probably your fault.",
+      "I understand your frustration, let me help you recover your files right away.",
+      "Read the manual next time.",
+      "Call back tomorrow."
+    ], ans: 1, exp: "Dùng <b>empathy</b> (sự cảm thông) + <b>reassure</b> (đảm bảo hỗ trợ ngay) giúp hạ nhiệt cảm xúc khách hàng hiệu quả." },
+
+  { u: 5, q: "A remote helpdesk technician tried everything via live chat, but the company router still shows a hardware fault. What is the next step?",
+    opts: [
+      "Close the ticket and ignore it.",
+      "Escalate the ticket and dispatch an on-site technician.",
+      "Tell the customer to buy a new building.",
+      "Send a job application."
+    ], ans: 1, exp: "Từ khóa: <b>multi-level support</b> (hỗ trợ đa cấp) & <b>on-site technician</b> (kỹ thuật viên hỗ trợ tận nơi)." },
+
+  { u: 5, q: "You finished fixing a client's server outage yesterday. How do you ensure maximum customer satisfaction today?",
+    opts: [
+      "Make a follow-up call and send a letter of resolution.",
+      "Delete the client's contact info.",
+      "Charge extra without notice.",
+      "Ignore their emails."
+    ], ans: 0, exp: "Từ khóa: <b>follow-up call</b> (cuộc gọi kiểm tra lại) & <b>letter of resolution</b> (thư xác nhận giải quyết vấn đề)." },
+
+  { u: 5, q: "A security audit finds an unpatched login API exposed to the public internet. How should the IT team treat it?",
+    opts: [
+      "As a critical vulnerability that must be safeguarded immediately.",
+      "As an impressive new feature.",
+      "Wait six months until the next office party.",
+      "Post the API key in the blog."
+    ], ans: 0, exp: "Từ khóa: <b>vulnerability</b> (lỗ hổng bảo mật) & <b>safeguard</b> (bảo vệ)." },
+
+  { u: 6, q: "A company wants someone to manage SQL tables, optimize queries, and schedule database backups. Which role should they hire?",
+    opts: [
+      "Database administrator (DBA)",
+      "DTP operator",
+      "Blog administrator",
+      "Game artist"
+    ], ans: 0, exp: "<b>Database administrator (DBA)</b> là chuyên viên quản trị cơ sở dữ liệu." },
+
+  { u: 6, q: "Your startup doesn't need a full-time employee, only a designer for a 3-week website redesign project. Who is the best fit?",
+    opts: [
+      "A freelancer or short-term contractor.",
+      "A helpdesk supervisor.",
+      "An internal educator.",
+      "A hardware repair factory."
+    ], ans: 0, exp: "Từ khóa: <b>freelancer</b> (người làm tự do) / <b>contractor</b> (nhà thầu ngắn hạn) phù hợp cho dự án <b>short-term</b>." },
+
+  { u: 6, q: "A junior engineer asks how to grow from Tester to Project Manager over five years. What is the best advice?",
+    opts: [
+      "Avoid talking to teammates.",
+      "Invest in professional development and build interpersonal skills.",
+      "Wait passively for someone else to quit.",
+      "Never learn new technologies."
+    ], ans: 1, exp: "Từ khóa: <b>professional development</b> (phát triển chuyên môn) & <b>interpersonal skills</b> (kỹ năng giao tiếp liên nhân)." },
+
+  { u: 7, q: "You're applying for your first IT job with little formal experience. What should you include to prove your technical skills?",
+    opts: [
+      "Only your favorite movies.",
+      "A professional portfolio showcasing class projects, internships, and GitHub links.",
+      "Ten blank pages to look thick.",
+      "Complaints about past teachers."
+    ], ans: 1, exp: "Từ khóa: <b>professional portfolio</b> (hồ sơ năng lực) giúp nhà tuyển dụng thấy rõ <b>technical skills</b> & <b>hands-on experience</b>." },
+
+  { u: 7, q: "How should you open a formal cover letter when replying to a job posting on LinkedIn?",
+    opts: [
+      "Hey boss, I need money ASAP.",
+      "I am writing in response to your advertisement for the Software Engineer position.",
+      "Give me a chance or else.",
+      "Hi, read my CV."
+    ], ans: 1, exp: "Cụm chuẩn trang trọng trong thư xin việc: <b>In response to</b> (đáp lại tin tuyển dụng) + <b>position / post</b> (vị trí)." },
+
+  { u: 7, q: "A recruiter describes a candidate who notices edge cases, double-checks requirements, and keeps clean documentation. Which adjective fits best?",
+    opts: [
+      "Fragile",
+      "Detail-oriented",
+      "Awkward",
+      "Deceptive"
+    ], ans: 1, exp: "<b>Detail-oriented</b> nghĩa là chú trọng vào chi tiết — tố chất cực kỳ được săn đón ở Dev/QA." },
+
+  { u: 8, q: "During an interview, you are asked: 'What are your long-term goals?' Which answer sounds strongest?",
+    opts: [
+      "To survive until Friday.",
+      "To deepen my technical expertise and grow into a senior architect leading impactful projects.",
+      "I haven't thought about next week.",
+      "To get the highest salary while doing nothing."
+    ], ans: 1, exp: "Câu trả lời thể hiện <b>career direction</b> (định hướng nghề nghiệp), <b>commitment</b> (cam kết) & <b>technical expertise</b>." },
+
+  { u: 8, q: "The recruiter says: 'Let's discuss the remuneration package.' What are they referring to?",
+    opts: [
+      "The office Wi-Fi password.",
+      "Salary, bonuses, insurance, overtime policy, and other benefits.",
+      "The laptop's BIOS settings.",
+      "The list of competitors."
+    ], ans: 1, exp: "<b>Remuneration package</b> = gói lương và phúc lợi (bao gồm lương, thưởng, bảo hiểm, chính sách tăng ca...)." },
+
+  { u: 8, q: "You are stuck on a bug during a technical interview. How should you show strong problem-solving skills?",
+    opts: [
+      "Sit silently and stare at the screen.",
+      "Think aloud, analyze the root cause step by step, and test simple hypotheses.",
+      "Close the Zoom call.",
+      "Blame the interviewer's laptop."
+    ], ans: 1, exp: "Nhà tuyển dụng đánh giá cao <b>problem-solving skills</b>, tính <b>persistent</b> (kiên trì) và khả năng giao tiếp <b>communicative</b>." }
+];
+
+// ======================== GAME 4: PROCESS MASTER BANK ========================
+const PROCESS_BANK = [
+  { u: 2, title: "Software Development Lifecycle (SDLC)",
+    steps: [
+      "First, conduct Requirement Analysis to define user needs.",
+      "Next, plan the architecture and draw a flow chart or visual diagram.",
+      "Then, code the software using the chosen programming language.",
+      "After that, run alpha and beta testing to find and fix bugs.",
+      "Finally, deploy the release version and provide ongoing maintenance."
+    ], tip: "Quy trình chuẩn Unit 2: Phân tích → Thiết kế → Lập trình → Kiểm thử → Triển khai & Bảo trì." },
+
+  { u: 3, title: "Installing a New Operating System (OS)",
+    steps: [
+      "First, back up all important files to an external drive.",
+      "Next, insert the bootable USB/rescue disk and enter the BIOS.",
+      "Then, set the USB as the primary boot drive and save changes.",
+      "After that, create or select the target disk partition and install the OS.",
+      "Finally, install device drivers and restore your backed-up data."
+    ], tip: "Mẹo nhớ: Backup → BIOS → Boot drive → Partition & Install → Drivers." },
+
+  { u: 3, title: "Routine PC Maintenance & Optimization",
+    steps: [
+      "First, close unused apps and back up critical documents.",
+      "Next, run Disk Cleanup to remove temporary junk files.",
+      "Then, defragment or run Drive Optimizer on the hard disk.",
+      "After that, update all device drivers and security patches.",
+      "Finally, reboot the computer to apply all updates cleanly."
+    ], tip: "Mẹo nhớ: Dọn rác → Tối ưu ổ đĩa → Cập nhật driver → Reboot." },
+
+  { u: 5, title: "Handling an Angry Customer Support Call",
+    steps: [
+      "First, use active listening to hear the full problem without interrupting.",
+      "Next, show genuine empathy and reassure the customer you will help.",
+      "Then, run diagnostic software to identify the root cause.",
+      "After that, apply the fix or escalate to an on-site technician.",
+      "Finally, send a letter of resolution and make a follow-up call."
+    ], tip: "Mẹo nhớ: Nghe chủ động → Cảm thông → Chẩn đoán → Xử lý → Theo dõi lại." },
+
+  { u: 5, title: "Resolving a Security Vulnerability Ticket",
+    steps: [
+      "First, send an acknowledgment letter confirming the report was received.",
+      "Next, analyze the complexity and severity of the vulnerability.",
+      "Then, deploy a temporary safeguard to protect operational systems.",
+      "After that, patch the vulnerability and monitor system logs.",
+      "Finally, document the procedure and confirm customer satisfaction."
+    ], tip: "Quy trình xử lý sự cố bảo mật chuyên nghiệp cho IT Support." },
+
+  { u: 7, title: "Applying for an IT Job",
+    steps: [
+      "First, research the company and read the job description carefully.",
+      "Next, update your CV and tailor your professional portfolio.",
+      "Then, write a concise cover letter in response to the job post.",
+      "After that, submit the complete application to the recruiter.",
+      "Finally, follow up politely and prepare for the interview."
+    ], tip: "Mẹo nhớ: Tìm hiểu JD → Chuẩn bị Portfolio → Viết Cover Letter → Nộp đơn → Chuẩn bị phỏng vấn." },
+
+  { u: 8, title: "From Interview to Signing the Job Offer",
+    steps: [
+      "First, confirm the interview schedule and arrive punctually.",
+      "Next, present your educational background and hands-on experience.",
+      "Then, complete the technical problem-solving test.",
+      "After that, discuss the remuneration package and overtime policy.",
+      "Finally, review and sign the official employment contract."
+    ], tip: "Quy trình tuyển dụng đầy đủ từ Unit 8." },
+
+  { u: 1, title: "Protecting a New Software Invention",
+    steps: [
+      "First, verify the idea is original and avoids any plagiarism.",
+      "Next, prepare clear technical documentation proving ownership.",
+      "Then, apply for a patent and register the product trademark.",
+      "After that, add software copyright notices and copy-protection tech.",
+      "Finally, monitor the market to address any bootleg violations legally."
+    ], tip: "Quy trình bảo vệ sở hữu trí tuệ (Unit 1)." },
+
+  { u: 4, title: "Writing a Helpful IT Product Review",
+    steps: [
+      "First, research the product specifications and competing models.",
+      "Next, test real-world performance, screen brightness, and battery life.",
+      "Then, list the good points and bad points objectively.",
+      "After that, provide constructive feedback and a fair rating.",
+      "Finally, submit your review to help other buyers decide."
+    ], tip: "Mẹo nhớ: Nghiên cứu → Trải nghiệm → Pro/Con → Chấm điểm → Đăng bài." },
+
+  { u: 6, title: "Hiring a New IT Team Member",
+    steps: [
+      "First, define the technical role (e.g., DBA or System Analyst).",
+      "Next, publish the job requirements and essential qualifications.",
+      "Then, screen applicants for skills and professional ethics.",
+      "After that, hire the most competent and well-trained candidate.",
+      "Finally, support their onboarding and professional development."
+    ], tip: "Góc nhìn nhà tuyển dụng trong Unit 6." }
+];
+
+// ======================== GAME 5: TABOO IT BANK ========================
+const TABOO_BANK = [
+  // Unit 1
+  { u: 1, w: "plagiarism", clue: "Copying someone else's code, text, or idea and pretending that you created it yourself.", taboo: ["copy", "cheat", "steal"] },
+  { u: 1, w: "copyright", clue: "The legal right that gives a creator control over who can reproduce or sell their software or book.", taboo: ["law", "right", "copy"] },
+  { u: 1, w: "bootleg", clue: "An illegal, unauthorized copy of software, music, or a movie sold without permission.", taboo: ["illegal", "fake", "pirated"] },
+  { u: 1, w: "integrity", clue: "A personal quality of being honest and following strong moral principles even when no one is watching.", taboo: ["honest", "ethics", "good"] },
+  { u: 1, w: "intellectual property", clue: "Creations of the mind such as inventions, source code, designs, and brand logos protected by law.", taboo: ["patent", "copyright", "idea"] },
+  { u: 1, w: "unethical", clue: "Describes behavior that goes against moral rules or professional standards.", taboo: ["bad", "wrong", "dishonest"] },
+
+  // Unit 2
+  { u: 2, w: "flow chart", clue: "A step-by-step diagram using arrows, boxes, and diamonds to visualize how an algorithm works.", taboo: ["diagram", "chart", "draw"] },
+  { u: 2, w: "pseudo code", clue: "Informal, plain-English instructions that look like code to plan logic before programming.", taboo: ["fake", "code", "language"] },
+  { u: 2, w: "beta testing", clue: "A trial phase where real external users try an almost-finished app to catch remaining bugs.", taboo: ["alpha", "test", "users"] },
+  { u: 2, w: "deploy", clue: "To push a finished application onto live servers so end users can actually access and use it.", taboo: ["launch", "upload", "server"] },
+  { u: 2, w: "free trial", clue: "A limited period during which users can test a paid application at zero cost.", taboo: ["money", "cost", "demo"] },
+  { u: 2, w: "cloud computing", clue: "Delivering servers, storage, and apps over the internet instead of running them on local hardware.", taboo: ["internet", "online", "server"] },
+  { u: 2, w: "documentation", clue: "Written guides, API references, and manuals that explain how to use or maintain software.", taboo: ["manual", "book", "write"] },
+
+  // Unit 3
+  { u: 3, w: "back up", clue: "To make a safe extra copy of important files so you don't lose them if a drive crashes.", taboo: ["copy", "save", "restore"] },
+  { u: 3, w: "device driver", clue: "A small piece of software that lets the operating system communicate with hardware like a printer or GPU.", taboo: ["hardware", "software", "install"] },
+  { u: 3, w: "partition", clue: "A separate logical section of a physical hard drive, such as the C: and D: drives.", taboo: ["disk", "divide", "split"] },
+  { u: 3, w: "reboot", clue: "To shut down a computer and immediately power it back on to refresh the system.", taboo: ["restart", "turn off", "reset"] },
+  { u: 3, w: "defragment", clue: "Reorganizing scattered pieces of files on an older HDD so data can be read faster.", taboo: ["disk", "clean", "speed"] },
+  { u: 3, w: "rescue disk", clue: "A bootable USB or disc used to repair or recover a computer when the OS refuses to start.", taboo: ["repair", "boot", "emergency"] },
+  { u: 3, w: "disk cleanup", clue: "A built-in utility that scans for and deletes temporary junk files to free up storage space.", taboo: ["delete", "clean", "trash"] },
+
+  // Unit 4
+  { u: 4, w: "fragile", clue: "Describes a gadget that breaks or cracks very easily when dropped or bumped.", taboo: ["break", "weak", "glass"] },
+  { u: 4, w: "sleek", clue: "Describes a laptop or phone with a very smooth, slim, modern, and stylish shape.", taboo: ["pretty", "design", "thin"] },
+  { u: 4, w: "responsive", clue: "Describes a touchscreen or UI that reacts immediately when you tap or click it.", taboo: ["fast", "touch", "lag"] },
+  { u: 4, w: "durability", clue: "How well a device holds up against drops, scratches, and years of everyday use.", taboo: ["strong", "last", "tough"] },
+  { u: 4, w: "awkward", clue: "Describes a button layout or handle that feels uncomfortable or clumsy to use.", taboo: ["weird", "hard", "bad"] },
+  { u: 4, w: "constructive", clue: "Describes helpful feedback aimed at improving a product rather than just insulting it.", taboo: ["helpful", "feedback", "build"] },
+
+  // Unit 5
+  { u: 5, w: "empathy", clue: "The ability to understand and share a frustrated customer's feelings during a support call.", taboo: ["sorry", "feel", "kind"] },
+  { u: 5, w: "outsource", clue: "Hiring an outside third-party company to handle support instead of doing it internally.", taboo: ["external", "hire", "in-house"] },
+  { u: 5, w: "vulnerability", clue: "A weakness or flaw in software that hackers can exploit to attack a system.", taboo: ["bug", "security", "hack"] },
+  { u: 5, w: "follow-up call", clue: "A short phone check after closing a ticket to make sure the customer's fix is still working.", taboo: ["phone", "later", "check"] },
+  { u: 5, w: "diagnostic software", clue: "Specialized tools IT techs run to automatically inspect hardware and locate faults.", taboo: ["scan", "test", "error"] },
+  { u: 5, w: "active listening", clue: "Focusing completely on a speaker, summarizing their issue, and asking clarifying questions.", taboo: ["hear", "talk", "attention"] },
+
+  // Unit 6
+  { u: 6, w: "freelancer", clue: "An independent tech professional who works for multiple clients by project rather than one boss.", taboo: ["self", "contract", "boss"] },
+  { u: 6, w: "database administrator", clue: "The specialist who manages SQL tables, user permissions, indexing, and data backups.", taboo: ["DBA", "data", "SQL"] },
+  { u: 6, w: "network administrator", clue: "The engineer responsible for routers, switches, firewalls, and keeping office LANs online.", taboo: ["internet", "wifi", "router"] },
+  { u: 6, w: "project manager", clue: "The leader who plans deadlines, manages budgets, and coordinates sprints across developers.", taboo: ["boss", "team", "schedule"] },
+  { u: 6, w: "tenacity", clue: "The determination to keep trying and never give up even when debugging gets super hard.", taboo: ["strong", "quit", "try"] },
+  { u: 6, w: "get promotion", clue: "Moving up to a higher job title with more responsibility and better pay at your company.", taboo: ["raise", "higher", "boss"] },
+
+  // Unit 7
+  { u: 7, w: "cover letter", clue: "A short persuasive document sent with a CV introducing your skills and why you fit a specific role.", taboo: ["CV", "resume", "apply"] },
+  { u: 7, w: "internship", clue: "A temporary training placement where students gain real workplace experience before graduating.", taboo: ["student", "train", "summer"] },
+  { u: 7, w: "recruiter", clue: "The person at a company who searches for candidates, reads CVs, and schedules interviews.", taboo: ["HR", "hire", "job"] },
+  { u: 7, w: "proactive", clue: "Taking action to solve problems before being told what to do.", taboo: ["active", "wait", "first"] },
+  { u: 7, w: "detail-oriented", clue: "Paying close attention to small facts, typos, and edge cases so work is accurate.", taboo: ["careful", "small", "focus"] },
+  { u: 7, w: "reliable", clue: "Someone teammates can always count on to deliver promised work on time.", taboo: ["trust", "depend", "good"] },
+
+  // Unit 8
+  { u: 8, w: "remuneration package", clue: "The complete compensation offered to an employee, including salary, bonuses, and insurance.", taboo: ["salary", "money", "pay"] },
+  { u: 8, w: "hands-on experience", clue: "Practical skills gained by actually building real projects rather than just reading textbooks.", taboo: ["real", "practice", "work"] },
+  { u: 8, w: "punctual", clue: "Always arriving on time for meetings, shifts, and interviews.", taboo: ["early", "late", "clock"] },
+  { u: 8, w: "job description", clue: "The official listing that explains daily duties, responsibilities, and goals of an open role.", taboo: ["JD", "post", "duty"] },
+  { u: 8, w: "interviewee", clue: "The applicant sitting across from the hiring manager answering questions to get the job.", taboo: ["candidate", "ask", "apply"] },
+  { u: 8, w: "bachelor degree", clue: "The undergraduate university qualification typically awarded after four years of study.", taboo: ["college", "diploma", "school"] }
+];
+
+// ======================== GAME META ========================
+const GAMES = [
+  { id: "context", icon: "🕵️‍♂️", badge: "Game 1", title: "Thám Tử Ngữ Cảnh", accent: "#4f46e5",
+    desc: "Đọc câu tiếng Anh chuyên ngành IT bị khuyết và đoán đúng từ vựng / collocation dựa trên ngữ cảnh.", skill: "Hiểu sâu & Collocations" },
+  { id: "scramble", icon: "🧩", badge: "Game 2", title: "Giải Mã Thuật Ngữ", accent: "#0ea5e9",
+    desc: "Sắp xếp lại các chữ cái bị đảo lộn thành đúng thuật ngữ chuyên ngành (bấm ô chữ hoặc gõ bàn phím).", skill: "Nhớ chính tả & mặt chữ" },
+  { id: "scenario", icon: "🚨", badge: "Game 3", title: "Thử Thách Phản Xạ IT", accent: "#dc2626",
+    desc: "Xử lý các tình huống công sở IT thực tế: bản quyền, khách hàng giận dữ, review sản phẩm & phỏng vấn.", skill: "Soft skills & giao tiếp" },
+  { id: "process", icon: "🔄", badge: "Game 4", title: "Sắp Xếp Quy Trình", accent: "#0f9d58",
+    desc: "Sắp xếp 5 bước bị đảo lộn của các quy trình IT & nghề nghiệp theo đúng thứ tự logic.", skill: "Tư duy logic & trình tự" },
+  { id: "taboo", icon: "🗣️", badge: "Game 5", title: "Taboo IT (Từ Cấm Kỵ)", accent: "#d97706",
+    desc: "Đọc lời mô tả tiếng Anh đơn giản (không chứa từ cấm) để đoán nhanh thuật ngữ chuyên ngành.", skill: "Paraphrasing & phản xạ" }
+];
+
+// ======================== STATE & STORAGE ========================
+const STORE_KEY = "esp_it_arena_v1";
+const saved = (() => {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+  catch { return {}; }
+})();
+
+const state = {
+  totalScore: saved.totalScore || 0,
+  streak: 0,
+  bestStreak: saved.bestStreak || 0,
+  sound: saved.sound !== false,
+  theme: saved.theme || "light",
+  mastered: new Set(saved.mastered || []),
+  highScores: saved.highScores || {},
+  selectedUnits: new Set(UNITS.map(u => u.id)),
+  session: null,
+  fcList: [],
+  fcIndex: 0,
+  fcFlipped: false
+};
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      totalScore: state.totalScore,
+      bestStreak: state.bestStreak,
+      sound: state.sound,
+      theme: state.theme,
+      mastered: [...state.mastered],
+      highScores: state.highScores
+    }));
+  } catch {}
+}
+
+// ======================== AUDIO HELPERS ========================
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === "ok") {
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === "no") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.setValueAtTime(170, now + 0.1);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now); osc.stop(now + 0.28);
+    } else if (type === "win") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.09);
+        g.gain.setValueAtTime(0.07, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.22);
+      });
+    }
+  } catch {}
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+
+// ======================== UTILITIES ========================
+const $ = (id) => document.getElementById(id);
+const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+const normLoose = (s) => norm(s).replace(/[-_'".,()]/g, "").replace(/\s+/g, "");
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+function unitLabel(id) {
+  const u = UNITS.find(x => x.id === id);
+  return u ? `${u.icon} Unit ${u.id}` : `Unit ${id}`;
+}
+function getDistractors(answer, unitId, count = 3) {
+  const ansNorm = norm(answer);
+  let pool = VOCAB.filter(v => v.unit === unitId && norm(v.clean) !== ansNorm);
+  if (pool.length < count) pool = VOCAB.filter(v => norm(v.clean) !== ansNorm);
+  const picked = [];
+  const used = new Set([ansNorm]);
+  for (const item of shuffle(pool)) {
+    const k = norm(item.clean);
+    if (!used.has(k) && item.clean.length <= 36) {
+      used.add(k);
+      picked.push(item.clean);
+      if (picked.length === count) break;
+    }
+  }
+  return picked;
+}
+
+function getMeaningByTerm(term, unitId) {
+  const n = norm(term);
+  const hit = VOCAB.find(v => v.unit === unitId && (norm(v.clean) === n || norm(v.term) === n))
+           || VOCAB.find(v => norm(v.clean) === n);
+  return hit ? hit.meaning : "";
+}
+
+// ======================== THEME & HEADER ========================
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  $("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  $("soundToggle").textContent = state.sound ? "🔊" : "🔇";
+  $("totalScore").textContent = state.totalScore;
+  $("streakCount").textContent = state.streak;
+}
+
+function showView(viewId) {
+  ["homeView", "gameView", "vocabView"].forEach(id => {
+    $(id).classList.toggle("hidden", id !== viewId);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ======================== RENDER HOME ========================
+function renderUnitChips() {
+  const wrap = $("unitChips");
+  wrap.innerHTML = "";
+  UNITS.forEach(u => {
+    const count = VOCAB.filter(v => v.unit === u.id).length;
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip" + (state.selectedUnits.has(u.id) ? " active" : "");
+    chip.innerHTML = `${u.icon} U${u.id}: ${u.name} <small>(${count})</small>`;
+    chip.onclick = () => {
+      if (state.selectedUnits.has(u.id)) {
+        if (state.selectedUnits.size > 1) state.selectedUnits.delete(u.id);
+      } else {
+        state.selectedUnits.add(u.id);
+      }
+      renderUnitChips();
+    };
+    wrap.appendChild(chip);
+  });
+  const totalWords = VOCAB.filter(v => state.selectedUnits.has(v.unit)).length;
+  $("selectedWordCount").textContent = totalWords;
+}
+
+function renderGamesGrid() {
+  const grid = $("gamesGrid");
+  grid.innerHTML = "";
+  GAMES.forEach(g => {
+    const card = document.createElement("div");
+    card.className = "game-card";
+    card.style.setProperty("--card-accent", g.accent);
+    const best = state.highScores[g.id] ? `Kỷ lục: ${state.highScores[g.id]}%` : "Chưa chơi";
+    card.innerHTML = `
+      <div class="game-top">
+        <div class="game-icon">${g.icon}</div>
+        <span class="game-badge">${g.badge}</span>
+      </div>
+      <h3>${g.title}</h3>
+      <p>${g.desc}</p>
+      <div class="game-meta">
+        <span>🎯 ${g.skill}</span>
+        <strong>${best}</strong>
+      </div>
+      <button class="btn-primary" style="margin-top:4px;" data-start="${g.id}">Chơi ngay →</button>
+    `;
+    card.querySelector("[data-start]").onclick = () => startGame(g.id);
+    grid.appendChild(card);
+  });
+}
+
+// ======================== QUESTION GENERATORS ========================
+function makeContextQuestion(units) {
+  const pool = CONTEXT_BANK.filter(x => units.includes(x.u));
+  return shuffle(pool.length ? pool : CONTEXT_BANK).map(item => ({
+    kind: "context",
+    unit: item.u,
+    sentence: item.s,
+    answer: item.a,
+    meaning: item.m,
+    options: shuffle([item.a, ...getDistractors(item.a, item.u, 3)])
+  }));
+}
+
+function makeScrambleQuestion(units) {
+  let pool = VOCAB.filter(v => units.includes(v.unit) && /^[a-zA-Z\s-]+$/.test(v.clean) && v.clean.length >= 4 && v.clean.length <= 24);
+  if (!pool.length) pool = VOCAB.filter(v => /^[a-zA-Z\s-]+$/.test(v.clean) && v.clean.length >= 4 && v.clean.length <= 24);
+  return shuffle(pool).map(v => {
+    const cleanWord = v.clean;
+    const letterList = cleanWord.replace(/[\s-]/g, "").toUpperCase().split("");
+    let scrambled = shuffle(letterList);
+    if (scrambled.join("") === letterList.join("") && letterList.length > 2) scrambled.reverse();
+    const pattern = cleanWord.split(/(\s+|-)/).map(part =>
+      /[\s-]+/.test(part) ? part : `${part.length}`
+    );
+    return {
+      kind: "scramble",
+      unit: v.unit,
+      answer: cleanWord,
+      displayTerm: v.term,
+      meaning: v.meaning,
+      letters: scrambled,
+      pattern
+    };
+  });
+}
+
+function makeScenarioQuestion(units) {
+  const pool = SCENARIO_BANK.filter(x => units.includes(x.u));
+  return shuffle(pool.length ? pool : SCENARIO_BANK).map(item => {
+    const tagged = item.opts.map((text, idx) => ({ text, correct: idx === item.ans }));
+    const shuf = shuffle(tagged);
+    return {
+      kind: "scenario",
+      unit: item.u,
+      question: item.q,
+      options: shuf.map(x => x.text),
+      correctIndex: shuf.findIndex(x => x.correct),
+      exp: item.exp
+    };
+  });
+}
+
+function makeProcessQuestion(units) {
+  const pool = PROCESS_BANK.filter(x => units.includes(x.u));
+  return shuffle(pool.length ? pool : PROCESS_BANK).map(item => {
+    let order = shuffle(item.steps.map((text, idx) => ({ text, correctIdx: idx })));
+    // Ensure not already sorted
+    if (order.every((o, i) => o.correctIdx === i)) order.reverse();
+    return {
+      kind: "process",
+      unit: item.u,
+      title: item.title,
+      steps: order,
+      correctSteps: item.steps,
+      tip: item.tip
+    };
+  });
+}
+
+function makeTabooQuestion(units) {
+  const pool = TABOO_BANK.filter(x => units.includes(x.u));
+  return shuffle(pool.length ? pool : TABOO_BANK).map(item => ({
+    kind: "taboo",
+    unit: item.u,
+    clue: item.clue,
+    taboo: item.taboo,
+    answer: item.w,
+    meaning: getMeaningByTerm(item.w, item.u),
+    options: shuffle([item.w, ...getDistractors(item.w, item.u, 3)])
+  }));
+}
+
+// ======================== START GAME ========================
+function startGame(gameId) {
+  const units = [...state.selectedUnits];
+  const count = parseInt($("roundCount").value, 10) || 10;
+  const answerMode = $("answerMode").value;
+  let questions = [];
+  let title = "";
+
+  if (gameId === "mix") {
+    title = "🎲 Trộn ngẫu nhiên 5 Game";
+    const allPools = [
+      ...makeContextQuestion(units).slice(0, Math.ceil(count * 0.3)),
+      ...makeScrambleQuestion(units).slice(0, Math.ceil(count * 0.25)),
+      ...makeScenarioQuestion(units).slice(0, Math.ceil(count * 0.25)),
+      ...makeProcessQuestion(units).slice(0, Math.max(1, Math.floor(count * 0.15))),
+      ...makeTabooQuestion(units).slice(0, Math.ceil(count * 0.25))
+    ];
+    questions = shuffle(allPools).slice(0, count);
+  } else {
+    const meta = GAMES.find(g => g.id === gameId);
+    title = `${meta.icon} ${meta.title}`;
+    if (gameId === "context") questions = makeContextQuestion(units);
+    else if (gameId === "scramble") questions = makeScrambleQuestion(units);
+    else if (gameId === "scenario") questions = makeScenarioQuestion(units);
+    else if (gameId === "process") questions = makeProcessQuestion(units);
+    else if (gameId === "taboo") questions = makeTabooQuestion(units);
+    questions = questions.slice(0, Math.min(count, questions.length));
+  }
+
+  state.session = {
+    gameId,
+    title,
+    answerMode,
+    questions,
+    index: 0,
+    correct: 0,
+    answered: false,
+    hintShown: false,
+    scrambleUsed: []
+  };
+
+  $("gameTitleLabel").textContent = title;
+  showView("gameView");
+  renderQuestion();
+}
+
+function recordResult(isCorrect) {
+  const s = state.session;
+  s.answered = true;
+  if (isCorrect) {
+    s.correct++;
+    state.streak++;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+    const bonus = Math.min(state.streak - 1, 5) * 2;
+    state.totalScore += 10 + bonus;
+    playTone("ok");
+  } else {
+    state.streak = 0;
+    playTone("no");
+  }
+  applyTheme();
+  saveState();
+  $("roundCorrect").textContent = s.correct;
+}
+
+// ======================== RENDER QUESTION ========================
+function renderQuestion() {
+  const s = state.session;
+  if (!s) return;
+  if (s.index >= s.questions.length) {
+    renderSummary();
+    return;
+  }
+
+  s.answered = false;
+  s.hintShown = false;
+  s.scrambleUsed = [];
+
+  const q = s.questions[s.index];
+  const total = s.questions.length;
+  $("progressLabel").textContent = `Câu ${s.index + 1} / ${total}`;
+  $("progressFill").style.width = `${((s.index) / total) * 100}%`;
+  $("roundCorrect").textContent = s.correct;
+
+  const area = $("questionArea");
+  if (q.kind === "context") renderContextQ(area, q, s);
+  else if (q.kind === "scramble") renderScrambleQ(area, q, s);
+  else if (q.kind === "scenario") renderScenarioQ(area, q, s);
+  else if (q.kind === "process") renderProcessQ(area, q, s);
+  else if (q.kind === "taboo") renderTabooQ(area, q, s);
+}
+
+function nextButtonHtml(isLast) {
+  return `<button class="btn-primary" id="nextBtn">${isLast ? "Xem kết quả 🏁" : "Câu tiếp theo →"}</button>`;
+}
+
+// --- GAME 1: Context Detective ---
+function renderContextQ(area, q, s) {
+  const isLast = s.index === s.questions.length - 1;
+  const blanked = escapeHtml(q.sentence).replace("_____", `<span class="blank-slot" id="blankDisplay">?</span>`);
+  const useType = s.answerMode === "type";
+
+  area.innerHTML = `
+    <div class="q-card">
+      <div class="q-tags">
+        <span class="tag unit">${unitLabel(q.unit)}</span>
+        <span class="tag">🕵️‍♂️ Thám Tử Ngữ Cảnh</span>
+      </div>
+      <div class="prompt-box">${blanked}</div>
+      <div id="hintArea" class="hint-box hidden">💡 <b>Gợi ý nghĩa tiếng Việt:</b> ${escapeHtml(q.meaning)} • Chữ cái đầu: <b>${escapeHtml(q.answer[0].toUpperCase())}</b></div>
+      ${useType ? `
+        <div class="type-row">
+          <input type="text" id="typeAnswer" class="text-input" placeholder="Gõ từ / cụm từ tiếng Anh vào đây..." autocomplete="off" />
+          <button class="btn-primary" id="checkTypeBtn">Kiểm tra</button>
+        </div>
+      ` : `
+        <div class="options-grid" id="optGrid">
+          ${q.options.map((opt, i) => `
+            <button class="option-btn" data-idx="${i}">
+              <span class="option-letter">${"ABCD"[i]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `}
+      <div id="fbArea"></div>
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn-sm" id="hintBtn">💡 Gợi ý</button>
+          <button class="btn-sm" id="skipBtn">Bỏ qua</button>
+        </div>
+        <div id="nextWrap"></div>
+      </div>
+    </div>
+  `;
+
+  const finish = (isCorrect, userText) => {
+    if (s.answered) return;
+    recordResult(isCorrect);
+    $("blankDisplay").textContent = q.answer;
+    $("fbArea").innerHTML = `
+      <div class="feedback ${isCorrect ? "ok" : "no"}">
+        <strong class="fb-title">${isCorrect ? "Chính xác! 🎉" : "Chưa đúng rồi!"}</strong>
+        Đáp án đúng: <b>${escapeHtml(q.answer)}</b> — <i>${escapeHtml(q.meaning)}</i>
+        ${!isCorrect && userText ? `<br><span style="color:var(--muted)">Bạn trả lời: ${escapeHtml(userText)}</span>` : ""}
+        <div style="margin-top:6px;"><button class="btn-sm" onclick="speak(${JSON.stringify(q.answer)})">🔊 Nghe phát âm</button></div>
+      </div>
+    `;
+    $("hintBtn").disabled = true;
+    $("skipBtn").disabled = true;
+    $("nextWrap").innerHTML = nextButtonHtml(isLast);
+    $("nextBtn").onclick = () => { s.index++; renderQuestion(); };
+    $("nextBtn").focus();
+  };
+
+  if (useType) {
+    const input = $("typeAnswer");
+    input.focus();
+    const check = () => {
+      if (s.answered) return;
+      const val = input.value.trim();
+      if (!val) return;
+      const ok = normLoose(val) === normLoose(q.answer);
+      input.classList.add(ok ? "correct" : "wrong");
+      input.disabled = true;
+      $("checkTypeBtn").disabled = true;
+      finish(ok, val);
+    };
+    $("checkTypeBtn").onclick = check;
+    input.onkeydown = (e) => { if (e.key === "Enter") check(); };
+  } else {
+    area.querySelectorAll(".option-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (s.answered) return;
+        const chosen = q.options[Number(btn.dataset.idx)];
+        const ok = norm(chosen) === norm(q.answer);
+        area.querySelectorAll(".option-btn").forEach(b => {
+          b.disabled = true;
+          const t = q.options[Number(b.dataset.idx)];
+          if (norm(t) === norm(q.answer)) b.classList.add("correct");
+          else if (b === btn && !ok) b.classList.add("wrong");
+        });
+        finish(ok, chosen);
+      };
+    });
+  }
+
+  $("hintBtn").onclick = () => $("hintArea").classList.remove("hidden");
+  $("skipBtn").onclick = () => finish(false, "(Bỏ qua)");
+}
+
+// --- GAME 2: Word Scramble ---
+function renderScrambleQ(area, q, s) {
+  const isLast = s.index === s.questions.length - 1;
+  const wordLengths = q.pattern.map(p => /^\d+$/.test(p) ? `${p} chữ` : p).join(" ");
+
+  area.innerHTML = `
+    <div class="q-card">
+      <div class="q-tags">
+        <span class="tag unit">${unitLabel(q.unit)}</span>
+        <span class="tag">🧩 Giải Mã Thuật Ngữ</span>
+        <span class="tag warn">Gợi ý cấu trúc: ${escapeHtml(wordLengths)}</span>
+      </div>
+      <div class="prompt-box" style="text-align:center;">
+        <div style="font-size:0.88rem;color:var(--muted);margin-bottom:6px;">Nghĩa tiếng Việt</div>
+        <div style="font-size:1.3rem;">${escapeHtml(q.meaning)}</div>
+      </div>
+      <div class="word-group-hint">Bấm các chữ cái bên dưới để ghép từ (hoặc gõ trực tiếp vào ô nhập)</div>
+      <div class="scramble-bank" id="tileBank">
+        ${q.letters.map((ch, i) => `<button type="button" class="letter-tile" data-i="${i}">${escapeHtml(ch)}</button>`).join("")}
+      </div>
+      <div class="type-row">
+        <input type="text" id="scrambleInput" class="text-input" placeholder="Nhập thuật ngữ tiếng Anh..." autocomplete="off" />
+        <button class="btn-sm" id="clearInputBtn">↺ Xóa</button>
+        <button class="btn-primary" id="checkScrambleBtn">Kiểm tra</button>
+      </div>
+      <div id="hintArea" class="hint-box hidden">💡 Chữ cái bắt đầu: <b>${escapeHtml(q.answer.slice(0, Math.min(3, Math.ceil(q.answer.length / 3))).toUpperCase())}…</b></div>
+      <div id="fbArea"></div>
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn-sm" id="hintBtn">💡 Mở đầu từ</button>
+          <button class="btn-sm" id="shuffleTilesBtn">🔀 Đảo lại</button>
+          <button class="btn-sm" id="skipBtn">Xem đáp án</button>
+        </div>
+        <div id="nextWrap"></div>
+      </div>
+    </div>
+  `;
+
+  const input = $("scrambleInput");
+  const tiles = area.querySelectorAll(".letter-tile");
+
+  // Click tile adds letter (with auto space/hyphen indicator if helpful)
+  tiles.forEach(tile => {
+    tile.onclick = () => {
+      if (s.answered || tile.classList.contains("used")) return;
+      tile.classList.add("used");
+      input.value += tile.textContent.toLowerCase();
+      input.focus();
+    };
+  });
+
+  $("clearInputBtn").onclick = () => {
+    if (s.answered) return;
+    input.value = "";
+    tiles.forEach(t => t.classList.remove("used"));
+    input.focus();
+  };
+
+  $("shuffleTilesBtn").onclick = () => {
+    if (s.answered) return;
+    const bank = $("tileBank");
+    const arr = shuffle([...bank.children]);
+    arr.forEach(el => bank.appendChild(el));
+  };
+
+  const finish = (isCorrect, userText) => {
+    if (s.answered) return;
+    recordResult(isCorrect);
+    input.disabled = true;
+    input.classList.add(isCorrect ? "correct" : "wrong");
+    $("checkScrambleBtn").disabled = true;
+    $("clearInputBtn").disabled = true;
+    $("hintBtn").disabled = true;
+    $("skipBtn").disabled = true;
+    $("shuffleTilesBtn").disabled = true;
+    tiles.forEach(t => t.disabled = true);
+    $("fbArea").innerHTML = `
+      <div class="feedback ${isCorrect ? "ok" : "no"}">
+        <strong class="fb-title">${isCorrect ? "Giải mã thành công! 🎉" : "Chưa chính xác!"}</strong>
+        Thuật ngữ đúng: <b>${escapeHtml(q.answer)}</b> ${q.displayTerm !== q.answer ? `(${escapeHtml(q.displayTerm)})` : ""} — <i>${escapeHtml(q.meaning)}</i>
+        ${!isCorrect && userText ? `<br><span style="color:var(--muted)">Bạn nhập: ${escapeHtml(userText)}</span>` : ""}
+        <div style="margin-top:6px;"><button class="btn-sm" onclick="speak(${JSON.stringify(q.answer)})">🔊 Nghe phát âm</button></div>
+      </div>
+    `;
+    $("nextWrap").innerHTML = nextButtonHtml(isLast);
+    $("nextBtn").onclick = () => { s.index++; renderQuestion(); };
+    $("nextBtn").focus();
+  };
+
+  const check = () => {
+    const val = input.value.trim();
+    if (!val) return;
+    finish(normLoose(val) === normLoose(q.answer), val);
+  };
+
+  $("checkScrambleBtn").onclick = check;
+  input.onkeydown = (e) => { if (e.key === "Enter") check(); };
+  $("hintBtn").onclick = () => $("hintArea").classList.remove("hidden");
+  $("skipBtn").onclick = () => finish(false, "(Xem đáp án)");
+  input.focus();
+}
+
+// --- GAME 3: IT Scenario Quiz ---
+function renderScenarioQ(area, q, s) {
+  const isLast = s.index === s.questions.length - 1;
+  area.innerHTML = `
+    <div class="q-card">
+      <div class="q-tags">
+        <span class="tag unit">${unitLabel(q.unit)}</span>
+        <span class="tag">🚨 Thử Thách Phản Xạ IT</span>
+      </div>
+      <div class="prompt-box">${escapeHtml(q.question)}</div>
+      <div class="options-grid" style="grid-template-columns:1fr;">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" data-idx="${i}">
+            <span class="option-letter">${"ABCD"[i]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div id="fbArea"></div>
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn-sm" id="speakQBtn">🔊 Đọc tình huống</button>
+        </div>
+        <div id="nextWrap"></div>
+      </div>
+    </div>
+  `;
+
+  $("speakQBtn").onclick = () => speak(q.question);
+
+  area.querySelectorAll(".option-btn").forEach(btn => {
+    btn.onclick = () => {
+      if (s.answered) return;
+      const idx = Number(btn.dataset.idx);
+      const ok = idx === q.correctIndex;
+      recordResult(ok);
+      area.querySelectorAll(".option-btn").forEach(b => {
+        b.disabled = true;
+        const bi = Number(b.dataset.idx);
+        if (bi === q.correctIndex) b.classList.add("correct");
+        else if (bi === idx && !ok) b.classList.add("wrong");
+      });
+      $("fbArea").innerHTML = `
+        <div class="feedback ${ok ? "ok" : "no"}">
+          <strong class="fb-title">${ok ? "Phản xạ cực chuẩn! 🎉" : "Chưa phải cách xử lý tối ưu!"}</strong>
+          ${q.exp}
+        </div>
+      `;
+      $("nextWrap").innerHTML = nextButtonHtml(isLast);
+      $("nextBtn").onclick = () => { s.index++; renderQuestion(); };
+      $("nextBtn").focus();
+    };
+  });
+}
+
+// --- GAME 4: Process Master ---
+function renderProcessQ(area, q, s) {
+  const isLast = s.index === s.questions.length - 1;
+  let current = q.steps.map(x => ({ ...x }));
+
+  area.innerHTML = `
+    <div class="q-card">
+      <div class="q-tags">
+        <span class="tag unit">${unitLabel(q.unit)}</span>
+        <span class="tag">🔄 Sắp Xếp Quy Trình</span>
+      </div>
+      <div class="prompt-box" style="margin-bottom:12px;">
+        <div style="font-size:0.85rem;color:var(--muted);margin-bottom:4px;">Sắp xếp các bước theo đúng thứ tự từ 1 → ${current.length}:</div>
+        <div>📋 ${escapeHtml(q.title)}</div>
+      </div>
+      <div class="process-list" id="procList"></div>
+      <div id="fbArea"></div>
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn-primary" id="checkProcBtn">✓ Kiểm tra thứ tự</button>
+          <button class="btn-sm" id="revealProcBtn">Xem đáp án đúng</button>
+        </div>
+        <div id="nextWrap"></div>
+      </div>
+    </div>
+  `;
+
+  const listEl = $("procList");
+  const drawList = (graded = false) => {
+    listEl.innerHTML = current.map((item, idx) => {
+      let cls = "";
+      if (graded) cls = item.correctIdx === idx ? "correct" : "wrong";
+      return `
+        <div class="process-item ${cls}">
+          <span class="step-num">${idx + 1}</span>
+          <span class="process-text">${escapeHtml(item.text)}</span>
+          ${!graded ? `
+            <div class="process-controls">
+              <button class="btn-sm" data-move="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""} title="Lên">↑</button>
+              <button class="btn-sm" data-move="down" data-idx="${idx}" ${idx === current.length - 1 ? "disabled" : ""} title="Xuống">↓</button>
+            </div>
+          ` : `<span style="font-weight:700;font-size:0.85rem;">${item.correctIdx === idx ? "✓" : `→ Bước ${item.correctIdx + 1}`}</span>`}
+        </div>
+      `;
+    }).join("");
+
+    if (!graded) {
+      listEl.querySelectorAll("[data-move]").forEach(b => {
+        b.onclick = () => {
+          const i = Number(b.dataset.idx);
+          const dir = b.dataset.move === "up" ? -1 : 1;
+          const j = i + dir;
+          if (j < 0 || j >= current.length) return;
+          [current[i], current[j]] = [current[j], current[i]];
+          drawList(false);
+        };
+      });
+    }
+  };
+  drawList(false);
+
+  const finish = (ok, revealOnly = false) => {
+    if (s.answered) return;
+    recordResult(ok);
+    $("checkProcBtn").disabled = true;
+    $("revealProcBtn").disabled = true;
+    if (revealOnly) {
+      current = q.correctSteps.map((text, idx) => ({ text, correctIdx: idx }));
+    }
+    drawList(true);
+    $("fbArea").innerHTML = `
+      <div class="feedback ${ok ? "ok" : "no"}">
+        <strong class="fb-title">${ok ? "Hoàn hảo! Tư duy logic quá đỉnh! 🎉" : "Một vài bước chưa đúng thứ tự!"}</strong>
+        <div>${escapeHtml(q.tip)}</div>
+        ${!ok && !revealOnly ? `
+          <ol style="margin:8px 0 0;padding-left:20px;font-size:0.88rem;">
+            ${q.correctSteps.map(st => `<li>${escapeHtml(st)}</li>`).join("")}
+          </ol>
+        ` : ""}
+      </div>
+    `;
+    $("nextWrap").innerHTML = nextButtonHtml(isLast);
+    $("nextBtn").onclick = () => { s.index++; renderQuestion(); };
+    $("nextBtn").focus();
+  };
+
+  $("checkProcBtn").onclick = () => finish(current.every((x, i) => x.correctIdx === i), false);
+  $("revealProcBtn").onclick = () => finish(false, true);
+}
+
+// --- GAME 5: Taboo IT ---
+function renderTabooQ(area, q, s) {
+  const isLast = s.index === s.questions.length - 1;
+  const useType = s.answerMode === "type";
+
+  area.innerHTML = `
+    <div class="q-card">
+      <div class="q-tags">
+        <span class="tag unit">${unitLabel(q.unit)}</span>
+        <span class="tag">🗣️ Taboo IT</span>
+      </div>
+      <div class="prompt-box">
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Mô tả thuật ngữ</div>
+        <div>“${escapeHtml(q.clue)}”</div>
+        <div class="taboo-list">
+          <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">🚫 Từ cấm:</span>
+          ${q.taboo.map(t => `<span class="taboo-pill">${escapeHtml(t)}</span>`).join("")}
+        </div>
+      </div>
+      <div id="hintArea" class="hint-box hidden">💡 <b>Gợi ý nghĩa tiếng Việt:</b> ${escapeHtml(q.meaning || "(Xem từ bắt đầu bằng " + q.answer[0].toUpperCase() + ")")}</div>
+      ${useType ? `
+        <div class="type-row">
+          <input type="text" id="tabooInput" class="text-input" placeholder="Đoán thuật ngữ tiếng Anh..." autocomplete="off" />
+          <button class="btn-primary" id="checkTabooBtn">Kiểm tra</button>
+        </div>
+      ` : `
+        <div class="options-grid">
+          ${q.options.map((opt, i) => `
+            <button class="option-btn" data-idx="${i}">
+              <span class="option-letter">${"ABCD"[i]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `}
+      <div id="fbArea"></div>
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn-sm" id="speakClueBtn">🔊 Nghe mô tả</button>
+          <button class="btn-sm" id="hintBtn">💡 Gợi ý</button>
+          <button class="btn-sm" id="skipBtn">Bỏ qua</button>
+        </div>
+        <div id="nextWrap"></div>
+      </div>
+    </div>
+  `;
+
+  $("speakClueBtn").onclick = () => speak(q.clue);
+
+  const finish = (isCorrect, userText) => {
+    if (s.answered) return;
+    recordResult(isCorrect);
+    $("hintBtn").disabled = true;
+    $("skipBtn").disabled = true;
+    $("fbArea").innerHTML = `
+      <div class="feedback ${isCorrect ? "ok" : "no"}">
+        <strong class="fb-title">${isCorrect ? "Đoán chuẩn xác! 🎉" : "Chưa trúng rồi!"}</strong>
+        Đáp án: <b>${escapeHtml(q.answer)}</b> ${q.meaning ? `— <i>${escapeHtml(q.meaning)}</i>` : ""}
+        ${!isCorrect && userText ? `<br><span style="color:var(--muted)">Bạn chọn: ${escapeHtml(userText)}</span>` : ""}
+        <div style="margin-top:6px;"><button class="btn-sm" onclick="speak(${JSON.stringify(q.answer)})">🔊 Nghe phát âm</button></div>
+      </div>
+    `;
+    $("nextWrap").innerHTML = nextButtonHtml(isLast);
+    $("nextBtn").onclick = () => { s.index++; renderQuestion(); };
+    $("nextBtn").focus();
+  };
+
+  if (useType) {
+    const input = $("tabooInput");
+    input.focus();
+    const check = () => {
+      const val = input.value.trim();
+      if (!val) return;
+      const ok = normLoose(val) === normLoose(q.answer);
+      input.classList.add(ok ? "correct" : "wrong");
+      input.disabled = true;
+      $("checkTabooBtn").disabled = true;
+      finish(ok, val);
+    };
+    $("checkTabooBtn").onclick = check;
+    input.onkeydown = (e) => { if (e.key === "Enter") check(); };
+  } else {
+    area.querySelectorAll(".option-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (s.answered) return;
+        const chosen = q.options[Number(btn.dataset.idx)];
+        const ok = norm(chosen) === norm(q.answer);
+        area.querySelectorAll(".option-btn").forEach(b => {
+          b.disabled = true;
+          const t = q.options[Number(b.dataset.idx)];
+          if (norm(t) === norm(q.answer)) b.classList.add("correct");
+          else if (b === btn && !ok) b.classList.add("wrong");
+        });
+        finish(ok, chosen);
+      };
+    });
+  }
+
+  $("hintBtn").onclick = () => $("hintArea").classList.remove("hidden");
+  $("skipBtn").onclick = () => finish(false, "(Bỏ qua)");
+}
+
+// ======================== SUMMARY SCREEN ========================
+function renderSummary() {
+  const s = state.session;
+  const total = s.questions.length;
+  const pct = total ? Math.round((s.correct / total) * 100) : 0;
+  $("progressFill").style.width = "100%";
+  $("progressLabel").textContent = "Hoàn thành!";
+
+  if (s.gameId !== "mix") {
+    const prev = state.highScores[s.gameId] || 0;
+    if (pct > prev) state.highScores[s.gameId] = pct;
+    saveState();
+  }
+  playTone("win");
+
+  const emoji = pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : pct >= 50 ? "💪" : "📚";
+  const msg = pct >= 90 ? "Xuất sắc! Bạn nắm cực chắc từ vựng ESP!"
+            : pct >= 70 ? "Rất tốt! Cố thêm chút nữa là max điểm."
+            : pct >= 50 ? "Khá ổn! Chơi lại thêm vòng nữa cho nhớ sâu nhé."
+            : "Đừng nản! Mở Sổ tay từ vựng / Flashcard ôn nhẹ rồi phục thù nha.";
+
+  $("questionArea").innerHTML = `
+    <div class="q-card summary-box">
+      <div class="summary-emoji">${emoji}</div>
+      <h2 style="margin:0;">${escapeHtml(s.title)}</h2>
+      <div class="summary-score">${pct}%</div>
+      <p style="color:var(--muted);margin:0;">${msg}</p>
+      <div class="summary-stats">
+        <div class="summary-stat"><div>${s.correct}/${total}</div><div>Câu đúng</div></div>
+        <div class="summary-stat"><div>${state.bestStreak}</div><div>Chuỗi cao nhất</div></div>
+        <div class="summary-stat"><div>${state.totalScore}</div><div>Tổng điểm</div></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn-primary" id="playAgainBtn">↻ Chơi lại game này</button>
+        <button id="summaryHomeBtn">🏠 Về Menu</button>
+        <button id="summaryVocabBtn">📚 Ôn lại từ vựng</button>
+      </div>
+    </div>
+  `;
+  $("playAgainBtn").onclick = () => startGame(s.gameId);
+  $("summaryHomeBtn").onclick = () => { renderGamesGrid(); showView("homeView"); };
+  $("summaryVocabBtn").onclick = openVocabView;
+}
+
+// ======================== VOCABULARY BANK & FLASHCARDS ========================
+function initVocabFilters() {
+  const opts = `<option value="all">Tất cả 8 Unit</option>` +
+    UNITS.map(u => `<option value="${u.id}">${u.icon} Unit ${u.id}: ${u.name}</option>`).join("");
+  $("vocabUnitFilter").innerHTML = opts;
+  $("fcUnitFilter").innerHTML = opts;
+}
+
+function renderVocabTable() {
+  const q = norm($("vocabSearch").value);
+  const unit = $("vocabUnitFilter").value;
+  const status = $("vocabStatusFilter").value;
+
+  const filtered = VOCAB.filter(v => {
+    if (unit !== "all" && v.unit !== Number(unit)) return false;
+    if (status === "mastered" && !state.mastered.has(v.id)) return false;
+    if (status === "todo" && state.mastered.has(v.id)) return false;
+    if (q && !norm(v.term).includes(q) && !norm(v.meaning).includes(q)) return false;
+    return true;
+  });
+
+  $("vocabCountLabel").textContent = `${filtered.length} từ`;
+  $("vocabTableBody").innerHTML = filtered.map((v, i) => {
+    const done = state.mastered.has(v.id);
+    return `
+      <tr class="${done ? "mastered" : ""}">
+        <td>${i + 1}</td>
+        <td><span class="tag unit">U${v.unit}</span></td>
+        <td class="vocab-word"><strong>${escapeHtml(v.term)}</strong></td>
+        <td>${escapeHtml(v.meaning)}</td>
+        <td style="text-align:center;white-space:nowrap;">
+          <button class="btn-sm" onclick="speak(${JSON.stringify(v.clean)})" title="Phát âm">🔊</button>
+          <button class="btn-sm ${done ? "btn-success" : ""}" data-master="${v.id}" title="Đánh dấu đã thuộc">${done ? "✓" : "○"}</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  $("vocabTableBody").querySelectorAll("[data-master]").forEach(btn => {
+    btn.onclick = () => {
+      const id = Number(btn.dataset.master);
+      if (state.mastered.has(id)) state.mastered.delete(id);
+      else state.mastered.add(id);
+      saveState();
+      renderVocabTable();
+    };
+  });
+}
+
+function loadFlashcards(doShuffle = false) {
+  const unit = $("fcUnitFilter").value;
+  let list = VOCAB.filter(v => unit === "all" || v.unit === Number(unit));
+  if (doShuffle) list = shuffle(list);
+  state.fcList = list;
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  if (!state.fcList.length) return;
+  const v = state.fcList[state.fcIndex];
+  const done = state.mastered.has(v.id);
+  $("fcProgressLabel").textContent = `${state.fcIndex + 1} / ${state.fcList.length}`;
+  $("fcUnitTag").textContent = `${unitLabel(v.unit)}${done ? " • ✓ Đã thuộc" : ""}`;
+  const content = $("fcContent");
+  if (!state.fcFlipped) {
+    content.className = "fc-front";
+    content.textContent = v.term;
+    $("fcTip").textContent = "Bấm vào thẻ (hoặc phím Space) để xem nghĩa tiếng Việt";
+  } else {
+    content.className = "fc-back";
+    content.textContent = v.meaning;
+    $("fcTip").textContent = `Từ gốc: ${v.term} (bấm lại để úp thẻ)`;
+  }
+  $("fcMasterBtn").textContent = done ? "↺ Chưa thuộc" : "✓ Đã thuộc";
+}
+
+function openVocabView() {
+  showView("vocabView");
+  $("vocabListMode").classList.remove("hidden");
+  $("flashcardMode").classList.add("hidden");
+  $("toggleFlashcardBtn").textContent = "🃏 Chế độ Flashcard";
+  renderVocabTable();
+}
+
+// ======================== EVENT BINDINGS ========================
+$("goHome").onclick = () => { renderGamesGrid(); showView("homeView"); };
+$("backHomeBtn").onclick = () => { renderGamesGrid(); showView("homeView"); };
+$("vocabBackBtn").onclick = () => { renderGamesGrid(); showView("homeView"); };
+$("openVocabBtn").onclick = openVocabView;
+$("randomMixBtn").onclick = () => startGame("mix");
+
+$("selectAllUnits").onclick = () => {
+  state.selectedUnits = new Set(UNITS.map(u => u.id));
+  renderUnitChips();
+};
+$("clearUnits").onclick = () => {
+  state.selectedUnits = new Set([1]);
+  renderUnitChips();
+};
+
+$("themeToggle").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyTheme(); saveState();
+};
+$("soundToggle").onclick = () => {
+  state.sound = !state.sound;
+  applyTheme(); saveState();
+};
+
+$("vocabSearch").oninput = renderVocabTable;
+$("vocabUnitFilter").onchange = renderVocabTable;
+$("vocabStatusFilter").onchange = renderVocabTable;
+
+$("toggleFlashcardBtn").onclick = () => {
+  const isFc = !$("flashcardMode").classList.contains("hidden");
+  if (isFc) {
+    $("flashcardMode").classList.add("hidden");
+    $("vocabListMode").classList.remove("hidden");
+    $("toggleFlashcardBtn").textContent = "🃏 Chế độ Flashcard";
+    renderVocabTable();
+  } else {
+    $("vocabListMode").classList.add("hidden");
+    $("flashcardMode").classList.remove("hidden");
+    $("toggleFlashcardBtn").textContent = "📋 Chế độ Danh sách";
+    loadFlashcards(false);
+  }
+};
+
+$("fcUnitFilter").onchange = () => loadFlashcards(false);
+$("fcShuffleBtn").onclick = () => loadFlashcards(true);
+$("flashcardBox").onclick = () => { state.fcFlipped = !state.fcFlipped; renderFlashcard(); };
+$("fcPrevBtn").onclick = () => {
+  state.fcIndex = (state.fcIndex - 1 + state.fcList.length) % state.fcList.length;
+  state.fcFlipped = false; renderFlashcard();
+};
+$("fcNextBtn").onclick = () => {
+  state.fcIndex = (state.fcIndex + 1) % state.fcList.length;
+  state.fcFlipped = false; renderFlashcard();
+};
+$("fcSpeakBtn").onclick = () => {
+  const v = state.fcList[state.fcIndex];
+  if (v) speak(v.clean);
+};
+$("fcMasterBtn").onclick = () => {
+  const v = state.fcList[state.fcIndex];
+  if (!v) return;
+  if (state.mastered.has(v.id)) state.mastered.delete(v.id);
+  else state.mastered.add(v.id);
+  saveState(); renderFlashcard();
+};
+
+document.addEventListener("keydown", (e) => {
+  if ($("vocabView").classList.contains("hidden") || $("flashcardMode").classList.contains("hidden")) return;
+  if (e.code === "Space") { e.preventDefault(); state.fcFlipped = !state.fcFlipped; renderFlashcard(); }
+  else if (e.code === "ArrowRight") $("fcNextBtn").click();
+  else if (e.code === "ArrowLeft") $("fcPrevBtn").click();
+});
+
+// ======================== INIT ========================
+applyTheme();
+initVocabFilters();
+renderUnitChips();
+renderGamesGrid();
+</script>
+</body>
+</html>
